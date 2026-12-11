@@ -1,0 +1,15 @@
+{
+ "LogReg": {
+  "C": 10.0,
+  "threshold": 0.735,
+  "train_s": 46.795149800003855
+ },
+ "HGB": {
+  "learning_rate": 0.2,
+  "max_depth": null,
+  "min_samples_leaf": 20,
+  "max_iter": 85,
+  "threshold": 0.995,
+  "train_s": 9.49970120000944
+ }
+}

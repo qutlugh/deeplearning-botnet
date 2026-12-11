@@ -1,0 +1,3 @@
+model,train time s,inference ms / 1k flows (median),min,max,device
+LogReg,46.8,0.0347,0.0336,0.0351,CPU (16 threads)
+HGB,9.5,1.3557,1.3419,1.3844,CPU (16 threads)

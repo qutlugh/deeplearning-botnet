@@ -10,7 +10,7 @@ The step-by-step plan is in [PLAN.md](PLAN.md).
 | Part | Notebook | Status |
 |---|---|---|
 | A — EDA, leakage audit, split | `notebooks/01_eda_leakage_split.ipynb` | done |
-| B — Classical baselines | `notebooks/02_classical_baselines.ipynb` | todo |
+| B — Classical baselines | `notebooks/02_classical_baselines.ipynb` | done |
 | C — PyTorch MLP | `notebooks/03_mlp_training.ipynb` | todo |
 | D — Multi-seed, shift, errors | `notebooks/04_benchmark_shift_errors.ipynb` | todo |
 
@@ -24,6 +24,14 @@ The step-by-step plan is in [PLAN.md](PLAN.md).
   - 28 % duplicate feature vectors (nearly all PortScan flows).
 - The **DDoS** scenario is held out completely as an unseen-attack regime-shift slice.
 - 63 flow features are kept. Every drop and keep decision is listed in `results/tables/A_feature_decisions.csv`.
+
+## Key Part B results (test set, thresholds locked on validation)
+| Model | Selected on val | Test PR-AUC | Precision | Recall | FPR | Train s | ms / 1k flows |
+|---|---|---|---|---|---|---|---|
+| Logistic Regression | C = 10, balanced | 0.613 | 0.602 | 0.662 | 1.14 % | 46.8 | 0.035 |
+| HistGradientBoosting | lr 0.2, 127 leaves, 85 trees, balanced | 0.988 | 0.997 | 0.755 | 0.006 % | 9.5 | 1.36 |
+
+Neither model detects Bot once the port and TCP-window fingerprints are removed. HGB's validation threshold (0.995) transfers poorly to the later minutes covered by test. Both points are analysed in Part D.
 
 ## Reproduce
 ```powershell

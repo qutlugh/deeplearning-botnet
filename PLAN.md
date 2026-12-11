@@ -22,8 +22,8 @@
 |---|---|---|---|
 | 1 | Подготовка окружения и репозитория | ✅ выполнено (кроме п. 1.4.3, его заполняешь ты) | ✅ в коммите Part A |
 | 2 | Part A — данные, утечки, сплит | ✅ выполнено | ✅ `Part A: EDA, leakage audit and leakage-free split` |
-| 3 | Part B — классические модели | ⬜ не начато | ⬜ |
-| 4 | Part C — PyTorch MLP | ⬜ не начато | ⬜ |
+| 3 | Part B — классические модели | ✅ выполнено | ✅ `Part B: Logistic Regression and HGB baselines` |
+| 4 | Part C — PyTorch MLP | 🟡 код модели и обучения написан (`src/models.py`, `src/train_mlp.py`), ноутбук не начат | ⬜ |
 | 5 | Part D — бенчмарк, сдвиг, ошибки | ⬜ не начато | ⬜ |
 | 6 | Оформление и сдача | 🟡 README создан | ⬜ |
 | 7 | Подготовка к защите | ⬜ | — |
@@ -82,14 +82,14 @@ deeplearning-botnet/
 │   ├── data.py                  # ✅ загрузка, очистка схемы, отчёты NaN/Inf/константы
 │   ├── split.py                 # ✅ группы, сегменты, сессии, сплит, дедупликация
 │   ├── features.py              # ✅ решения по признакам, препроцессор, PSI
-│   ├── models.py                # ⬜ MLP (nn.Module) — Part C
-│   ├── train_mlp.py             # ⬜ цикл обучения, early stopping — Part C
-│   ├── metrics.py               # ⬜ PR-AUC, F1, FPR, подбор порога — Part B
-│   └── timing.py                # ⬜ замер train time / inference latency — Part B
+│   ├── models.py                # 🟡 MLP (nn.Module), FocalLoss — написан, Part C
+│   ├── train_mlp.py             # 🟡 цикл обучения, early stopping — написан, Part C
+│   ├── metrics.py               # ✅ PR-AUC, F1, FPR, подбор порога — Part B
+│   └── timing.py                # ✅ замер train time / inference latency — Part B
 ├── tools/                       # ✅ скрипты, генерирующие ноутбуки (build_nb01.py, ...)
 ├── notebooks/
 │   ├── 01_eda_leakage_split.ipynb      # ✅ Part A
-│   ├── 02_classical_baselines.ipynb    # ⬜ Part B
+│   ├── 02_classical_baselines.ipynb    # ✅ Part B
 │   ├── 03_mlp_training.ipynb           # ⬜ Part C
 │   └── 04_benchmark_shift_errors.ipynb # ⬜ Part D
 └── results/
@@ -196,39 +196,44 @@ deeplearning-botnet/
 
 ---
 
-## 3. Part B: классические модели (5 баллов) — ⬜ не начато
+## 3. Part B: классические модели (5 баллов) — ✅ выполнено
 
-**Ноутбук:** `02_classical_baselines.ipynb`. Загружает те же `X_*.npy` и `meta_*.parquet`.
+**Ноутбук:** `notebooks/02_classical_baselines.ipynb` (генерируется `tools/build_nb02.py`). Загружает те же `X_*.npy` и `meta_*.parquet`.
 
-### 3.1 Общие утилиты
-- [ ] 3.1.1 `src/metrics.py`: PR-AUC, Precision, Recall, Macro/Weighted F1, FPR, подбор порога на val.
-- [ ] 3.1.2 `src/timing.py`: время обучения (s), инференс (мс на 1000 потоков, медиана ≥5 прогонов после прогрева).
+### 3.1 Общие утилиты — ✅
+- [x] 3.1.1 `src/metrics.py`: PR-AUC, ROC-AUC, Precision, Recall, F1, Macro/Weighted F1, FPR, свип порогов. Правило порога: **max F1 на val** (одно для всех моделей).
+- [x] 3.1.2 `src/timing.py`: время обучения (s), инференс (мс на 1000 потоков, 1 прогрев + медиана 5 прогонов).
 
-### 3.2 Logistic Regression
-- [ ] 3.2.1 Сетка `C ∈ {1e-3, 1e-2, 1e-1, 1, 10, 100}`, `class_weight='balanced'`, проверка сходимости.
-- [ ] 3.2.2 Выбор `C` по **validation PR-AUC**; test не трогать.
-- [ ] 3.2.3 Подбор порога на validation (той же функцией, что и для MLP).
-- [ ] 3.2.4 Финальная модель обучена на train с лучшим `C`.
+### 3.2 Logistic Regression — ✅
+- [x] 3.2.1 Сетка `C ∈ {1e-3 … 100}`, `class_weight='balanced'` (вес атак ≈ 7.84), lbfgs. Все конфигурации сошлись.
+  - В sklearn 1.10 `C` устарел, поэтому передаётся `alpha = 1/C`; модель та же.
+- [x] 3.2.2 Выбран **C = 10** (val PR-AUC 0.631; train 0.969 — линейной модели не хватает).
+- [x] 3.2.3 Порог на val: t = 0.735 (FPR 1.0 %).
+- [x] 3.2.4 Test: **PR-AUC 0.613**, Precision 0.602, Recall 0.662, FPR 1.14 %.
 
-### 3.3 Ансамбль деревьев (HistGradientBoostingClassifier)
-- [ ] 3.3.1 Сетка: `max_leaf_nodes`/`max_depth`, `learning_rate`, `min_samples_leaf`, `l2_regularization`, `class_weight='balanced'`.
-- [ ] 3.3.2 Выбор по validation PR-AUC; порог на validation.
-- [ ] 3.3.3 Тот же препроцессор и те же массивы, что у остальных моделей.
+### 3.3 HistGradientBoostingClassifier — ✅
+- [x] 3.3.1 Сетка 12 конфигураций: `learning_rate {0.05, 0.1, 0.2}` × `max_depth {6, None/127 листьев}` × `min_samples_leaf {20, 200}`, `class_weight='balanced'`.
+- [x] 3.3.2 Число деревьев подобрано по val через `staged_predict_proba` (встроенный early stopping выключен: он берёт случайные строки train).
+- [x] 3.3.3 Выбрано: lr 0.2, без ограничения глубины (127 листьев), min_leaf 20, **85 деревьев**. Val PR-AUC 0.995.
+- [x] 3.3.4 Порог на val: t = 0.995. Test: **PR-AUC 0.988**, Precision 0.997, Recall 0.755, FPR 0.006 %.
 
-### 3.4 Замеры времени
-- [ ] 3.4.1 Train time (s) финальных моделей.
-- [ ] 3.4.2 Inference latency (мс/1000 потоков) на CPU, с фиксированным числом потоков.
-- [ ] 3.4.3 Записать железо и настройки (`n_jobs`, CPU/GPU).
+### 3.4 Замеры времени — ✅
+- [x] 3.4.1 Train time: LogReg 46.8 s, HGB 9.5 s (разброс между прогонами ±15 %).
+- [x] 3.4.2 Inference (CPU, 16 потоков): LogReg 0.035 мс/1k, HGB 1.36 мс/1k.
+- [x] 3.4.3 Железо и настройки записаны в ноутбуке.
 
-### 3.5 Результаты
-- [ ] 3.5.1 Таблицы тюнинга (все комбинации → val PR-AUC) → `results/tables/B_*.csv`.
-- [ ] 3.5.2 Лучшие гиперпараметры, порог, время.
-- [ ] 3.5.3 Сохранить модели и вероятности на val/test/shift для Part D.
+### 3.5 Результаты и находки — ✅
+- [x] 3.5.1 Таблицы → `results/tables/B_*.csv` (сетки, операционные точки, тайминг, результаты, детекция по классам).
+- [x] 3.5.2 Модели → `results/checkpoints/*.joblib`, вероятности на train/val/test/shift → `data/processed/preds/`.
+- [x] 3.5.3 Находки для Part D:
+  - **Bot не детектится вообще** (0/317 на test, 0 % на val): без порта 8080 и TCP-окна 8192 его потоки неотличимы от benign;
+  - **порог HGB 0.995 плохо переносится** на test (recall 0.957 → 0.755; Slowhttptest 37 %, slowloris 54 %);
+  - `min_seg_size_forward` — 3-й по важности признак HGB, возможный остаточный «отпечаток ОС».
 
-### 3.6 Коммит Part B
-- [ ] 3.6.1 Перезапуск ноутбука 02 с нуля.
-- [ ] 3.6.2 Обновить статусы в PLAN.md и README.md.
-- [ ] 3.6.3 `git commit -m "Part B: Logistic Regression and HGB baselines"`.
+### 3.6 Коммит Part B — ✅
+- [x] 3.6.1 Перезапуск ноутбука 02 с нуля.
+- [x] 3.6.2 Обновить статусы в PLAN.md и README.md.
+- [x] 3.6.3 `git commit -m "Part B: Logistic Regression and HGB baselines"`.
 
 ---
 
@@ -354,9 +359,9 @@ deeplearning-botnet/
 - [x] (A) Таблица всех признаков с причинами drop/keep
 - [x] (A) Сплит 70/15/15, пересечения = 0 (доказано кодом), таблица сдвига классов
 - [x] (A) Скейлер и импутер обучены только на train
-- [ ] (B) LogReg: `C` подобран на val, учтён дисбаланс
-- [ ] (B) Деревья: depth/leaf/lr подобраны на val
-- [ ] (B) Train time (s) и ms/1000 flows для обеих моделей
+- [x] (B) LogReg: `C` подобран на val, учтён дисбаланс
+- [x] (B) Деревья: depth/leaf/lr подобраны на val
+- [x] (B) Train time (s) и ms/1000 flows для обеих моделей
 - [ ] (C) `nn.Module`, ≥2 скрытых слоя, norm, dropout, обоснованная «фишка»
 - [ ] (C) AdamW, `lr` и `wd` подобраны на val, взвешенный или focal loss
 - [ ] (C) Early stopping по val PR-AUC с восстановлением чекпоинта
