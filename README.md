@@ -1,0 +1,62 @@
+# DLC Assignment 1 — Leakage-free intrusion detection on CIC-IDS2017
+
+Deep Learning in Cybersecurity (Astana IT University, 2026–2027).
+Binary flow classification (BENIGN vs attack) on CIC-IDS2017: a PyTorch MLP benchmarked against Logistic Regression and a gradient-boosted tree ensemble, using leakage-free splits.
+
+The step-by-step plan is in [PLAN.md](PLAN.md).
+
+## Status
+
+| Part | Notebook | Status |
+|---|---|---|
+| A — EDA, leakage audit, split | `notebooks/01_eda_leakage_split.ipynb` | done |
+| B — Classical baselines | `notebooks/02_classical_baselines.ipynb` | todo |
+| C — PyTorch MLP | `notebooks/03_mlp_training.ipynb` | todo |
+| D — Multi-seed, shift, errors | `notebooks/04_benchmark_shift_errors.ipynb` | todo |
+
+## Key Part A results
+- 2,830,743 flows after removing 288,602 empty padding rows. Classes: 80.3 % BENIGN and 14 attack types (Heartbleed has 11 flows).
+- Split: group-aware (1-minute groups) and chronological inside every attack scenario. **0 overlap** of time groups and sessions across train/val/test. Final shares are 69.0 / 15.3 / 15.7 %.
+- Leakage vectors found and removed:
+  - identifiers and ports;
+  - attacker TCP-stack fingerprints (`Init_Win_bytes_*`);
+  - multi-record TCP sessions (DoS Hulk, Heartbleed);
+  - 28 % duplicate feature vectors (nearly all PortScan flows).
+- The **DDoS** scenario is held out completely as an unseen-attack regime-shift slice.
+- 63 flow features are kept. Every drop and keep decision is listed in `results/tables/A_feature_decisions.csv`.
+
+## Reproduce
+```powershell
+# Python 3.12 environment (kept outside OneDrive)
+uv venv $HOME\.venvs\dlc-a1 --python 3.12
+$env:VIRTUAL_ENV="$HOME\.venvs\dlc-a1"
+uv pip install torch --index-url https://download.pytorch.org/whl/cu128
+uv pip install -r requirements.txt
+& $HOME\.venvs\dlc-a1\Scripts\python.exe -m ipykernel install --user --name dlc-a1
+```
+1. Download `GeneratedLabelledFlows.zip` (folder `CSVs`) from https://www.unb.ca/cic/datasets/ids-2017.html. Put the 8 daily CSV files into `data/raw/`.
+2. Run the notebooks in order with the `dlc-a1` kernel. Notebook 01 writes the shared splits and the preprocessor to `data/processed/`.
+3. Notebooks are generated from `tools/build_nb*.py`. To rebuild one: `python tools/build_nb01.py`.
+
+## Hardware
+AMD Ryzen 7 7435HS (8C/16T), 23.7 GB RAM, NVIDIA RTX 4060 Laptop GPU (8 GB), Windows 11. Python 3.12.16, PyTorch 2.11 (CUDA 12.8), scikit-learn 1.10, pandas 3.1. The full dataset fits in memory, so no subsampling of the dataset is needed.
+
+## Layout
+```
+src/        config, loading/cleaning (data.py), splitting (split.py), features & preprocessing (features.py)
+notebooks/  one notebook per assignment part
+tools/      notebook builders
+results/    figures/ and tables/ produced by the notebooks
+data/       raw/ CSVs and processed/ splits (not versioned)
+```
+
+## References
+- I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani. *Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization.* ICISSP 2018. Dataset: Canadian Institute for Cybersecurity, University of New Brunswick.
+- scikit-learn, PyTorch, pandas, NumPy, matplotlib, seaborn: standard library documentation.
+
+## Generative AI disclosure
+<!-- Fill in before submission: which tools, for what, what you verified yourself. -->
+Claude (Anthropic) was used as a coding assistant to scaffold the project structure, write the data-loading, splitting and preprocessing code, and draft the notebook text. All numbers in the notebooks come from executed code. The author(s) reviewed the split logic, the leakage findings and the feature decisions, and is (are) able to explain them in the defence.
+
+## Team
+<!-- names / student IDs and who did what -->

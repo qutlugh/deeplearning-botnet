@@ -1,0 +1,5 @@
+feature set,n_features,val PR-AUC,fit s
+retained features (final),63,0.9921,7.1
++ Destination Port,64,0.9951,6.8
++ Init_Win_bytes_fwd/bwd,65,0.9973,7.0
+only top-5 single-AUC kept features,5,0.8941,3.3

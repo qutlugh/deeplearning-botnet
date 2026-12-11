@@ -1,0 +1,88 @@
+feature,decision,category,reason,single-feature AUC (train)
+Flow ID,dropped,identifier / leakage,Session identifier (5-tuple string); a model could memorise individual connections.,
+Source IP,dropped,identifier / leakage,"Host identifier: the testbed has one attacker host per scenario, so IP == label proxy.",
+Source Port,dropped,identifier / leakage,"Ephemeral port: noise / connection identifier, no behavioural meaning.",0.614
+Destination IP,dropped,identifier / leakage,"Host identifier: victims are fixed machines (e.g. 192.168.10.50), label proxy.",
+Destination Port,dropped,identifier / leakage,"Service identifier tightly bound to the scenario (21/22 -> Patator, 80 -> DoS/Web); shortcut that does not generalise to new services.",0.549
+Timestamp,dropped,identifier / leakage,"Encodes WHEN the scripted attack ran; kept only (as `ts`) to build the split, never as a feature.",
+source_file,dropped,identifier / leakage,"CSV file name encodes the attack scenario (e.g. '...PortScan.pcap'), direct label leak.",
+day,dropped,identifier / leakage,"Capture day; Monday is 100% BENIGN, so it leaks the label.",
+Bwd Avg Bulk Rate,dropped,constant,Single value (0) in all 2.8 M rows; zero information.,
+Bwd Avg Packets/Bulk,dropped,constant,Single value (0) in all 2.8 M rows; zero information.,
+Fwd Avg Bytes/Bulk,dropped,constant,Single value (0) in all 2.8 M rows; zero information.,
+Fwd Avg Packets/Bulk,dropped,constant,Single value (0) in all 2.8 M rows; zero information.,
+Bwd PSH Flags,dropped,constant,Single value (0) in all 2.8 M rows; zero information.,
+Bwd URG Flags,dropped,constant,Single value (0) in all 2.8 M rows; zero information.,
+Fwd Avg Bulk Rate,dropped,constant,Single value (0) in all 2.8 M rows; zero information.,
+Bwd Avg Bytes/Bulk,dropped,constant,Single value (0) in all 2.8 M rows; zero information.,
+Fwd Header Length.1,dropped,duplicate column,Exact copy of 'Fwd Header Length' (CICFlowMeter export bug).,
+Subflow Fwd Packets,dropped,duplicate column,Exact copy of 'Total Fwd Packets'.,
+Subflow Bwd Packets,dropped,duplicate column,Exact copy of 'Total Backward Packets'.,
+SYN Flag Count,dropped,duplicate column,Exact copy of 'Fwd PSH Flags' (known CICFlowMeter flag-counting bug).,
+CWE Flag Count,dropped,duplicate column,Exact copy of 'Fwd URG Flags'.,
+Init_Win_bytes_forward,dropped,host fingerprint,Initial TCP window of the client = OS/TCP-stack fingerprint of the single attacker machine; acts as an attacker-ID proxy (like the IP) rather than describing attack behaviour.,0.644
+Init_Win_bytes_backward,dropped,host fingerprint,Initial TCP window of the server side = fingerprint of the specific victim server configuration; same shortcut risk.,0.755
+Protocol,kept,flow feature,"Transport protocol (0/6/17); describes traffic type, not a host",0.763
+Flow Duration,kept,flow feature,Behavioural flow statistic; no identifier content,0.836
+Total Fwd Packets,kept,flow feature,Behavioural flow statistic; no identifier content,0.72
+Total Backward Packets,kept,flow feature,Behavioural flow statistic; no identifier content,0.719
+Total Length of Fwd Packets,kept,flow feature,Behavioural flow statistic; no identifier content,0.666
+Total Length of Bwd Packets,kept,flow feature,Behavioural flow statistic; no identifier content,0.826
+Fwd Packet Length Max,kept,flow feature,Behavioural flow statistic; no identifier content,0.695
+Fwd Packet Length Min,kept,flow feature,Behavioural flow statistic; no identifier content,0.795
+Fwd Packet Length Mean,kept,flow feature,Behavioural flow statistic; no identifier content,0.636
+Fwd Packet Length Std,kept,flow feature,Behavioural flow statistic; no identifier content,0.78
+Bwd Packet Length Max,kept,flow feature,Behavioural flow statistic; no identifier content,0.862
+Bwd Packet Length Min,kept,flow feature,Behavioural flow statistic; no identifier content,0.799
+Bwd Packet Length Mean,kept,flow feature,Behavioural flow statistic; no identifier content,0.854
+Bwd Packet Length Std,kept,flow feature,Behavioural flow statistic; no identifier content,0.912
+Flow Bytes/s,kept,flow feature,Behavioural flow statistic; no identifier content; NaN/±Inf -> NaN -> train-median imputation,0.72
+Flow Packets/s,kept,flow feature,Behavioural flow statistic; no identifier content; NaN/±Inf -> NaN -> train-median imputation,0.865
+Flow IAT Mean,kept,flow feature,Behavioural flow statistic; no identifier content,0.859
+Flow IAT Std,kept,flow feature,Behavioural flow statistic; no identifier content,0.878
+Flow IAT Max,kept,flow feature,Behavioural flow statistic; no identifier content,0.886
+Flow IAT Min,kept,flow feature,Behavioural flow statistic; no identifier content,0.657
+Fwd IAT Total,kept,flow feature,Behavioural flow statistic; no identifier content,0.854
+Fwd IAT Mean,kept,flow feature,Behavioural flow statistic; no identifier content,0.888
+Fwd IAT Std,kept,flow feature,Behavioural flow statistic; no identifier content,0.893
+Fwd IAT Max,kept,flow feature,Behavioural flow statistic; no identifier content,0.905
+Fwd IAT Min,kept,flow feature,Behavioural flow statistic; no identifier content,0.519
+Bwd IAT Total,kept,flow feature,Behavioural flow statistic; no identifier content,0.723
+Bwd IAT Mean,kept,flow feature,Behavioural flow statistic; no identifier content,0.74
+Bwd IAT Std,kept,flow feature,Behavioural flow statistic; no identifier content,0.777
+Bwd IAT Max,kept,flow feature,Behavioural flow statistic; no identifier content,0.749
+Bwd IAT Min,kept,flow feature,Behavioural flow statistic; no identifier content,0.698
+Fwd PSH Flags,kept,flow feature,Behavioural flow statistic; no identifier content,0.51
+Fwd URG Flags,kept,flow feature,"Near-constant binary flag, kept: rare non-zero values may mark rare attacks",0.5
+Fwd Header Length,kept,flow feature,Behavioural flow statistic; no identifier content,0.759
+Bwd Header Length,kept,flow feature,Behavioural flow statistic; no identifier content,0.757
+Fwd Packets/s,kept,flow feature,Behavioural flow statistic; no identifier content,0.868
+Bwd Packets/s,kept,flow feature,Behavioural flow statistic; no identifier content,0.821
+Min Packet Length,kept,flow feature,Behavioural flow statistic; no identifier content,0.797
+Max Packet Length,kept,flow feature,Behavioural flow statistic; no identifier content,0.866
+Packet Length Mean,kept,flow feature,Behavioural flow statistic; no identifier content,0.852
+Packet Length Std,kept,flow feature,Behavioural flow statistic; no identifier content,0.874
+Packet Length Variance,kept,flow feature,Behavioural flow statistic; no identifier content,0.874
+FIN Flag Count,kept,flow feature,Behavioural flow statistic; no identifier content,0.632
+RST Flag Count,kept,flow feature,"Near-constant binary flag, kept: rare non-zero values may mark rare attacks",0.5
+PSH Flag Count,kept,flow feature,Behavioural flow statistic; no identifier content,0.542
+ACK Flag Count,kept,flow feature,Behavioural flow statistic; no identifier content,0.673
+URG Flag Count,kept,flow feature,Behavioural flow statistic; no identifier content,0.522
+ECE Flag Count,kept,flow feature,"Near-constant binary flag, kept: rare non-zero values may mark rare attacks",0.5
+Down/Up Ratio,kept,flow feature,Behavioural flow statistic; no identifier content,0.582
+Average Packet Size,kept,flow feature,Behavioural flow statistic; no identifier content,0.852
+Avg Fwd Segment Size,kept,flow feature,Behavioural flow statistic; no identifier content,0.636
+Avg Bwd Segment Size,kept,flow feature,Behavioural flow statistic; no identifier content,0.854
+Subflow Fwd Bytes,kept,flow feature,Behavioural flow statistic; no identifier content,0.666
+Subflow Bwd Bytes,kept,flow feature,Behavioural flow statistic; no identifier content,0.826
+act_data_pkt_fwd,kept,flow feature,Behavioural flow statistic; no identifier content,0.547
+min_seg_size_forward,kept,flow feature,Behavioural flow statistic; no identifier content,0.562
+Active Mean,kept,flow feature,Behavioural flow statistic; no identifier content,0.707
+Active Std,kept,flow feature,Behavioural flow statistic; no identifier content,0.551
+Active Max,kept,flow feature,Behavioural flow statistic; no identifier content,0.706
+Active Min,kept,flow feature,Behavioural flow statistic; no identifier content,0.706
+Idle Mean,kept,flow feature,Behavioural flow statistic; no identifier content,0.861
+Idle Std,kept,flow feature,Behavioural flow statistic; no identifier content,0.536
+Idle Max,kept,flow feature,Behavioural flow statistic; no identifier content,0.861
+Idle Min,kept,flow feature,Behavioural flow statistic; no identifier content,0.858
+Label,target,target,y = (Label != BENIGN); multi-class label kept for analysis only,

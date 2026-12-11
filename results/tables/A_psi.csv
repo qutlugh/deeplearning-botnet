@@ -1,0 +1,64 @@
+,PSI train→val,PSI train→test,PSI train→DDoS slice
+Idle Min,0.175,0.18,0.008
+Idle Mean,0.174,0.18,0.031
+Fwd IAT Max,0.171,0.178,2.765
+Idle Max,0.161,0.178,0.04
+Packet Length Variance,0.195,0.175,8.152
+Bwd Packet Length Std,0.238,0.175,2.983
+Packet Length Std,0.195,0.175,8.152
+Flow IAT Max,0.164,0.174,1.934
+Fwd IAT Std,0.151,0.168,0.216
+Bwd Packet Length Max,0.191,0.159,7.522
+Avg Bwd Segment Size,0.197,0.156,8.479
+Bwd Packet Length Mean,0.197,0.156,8.479
+Flow IAT Std,0.136,0.144,2.279
+Max Packet Length,0.149,0.133,8.164
+Fwd IAT Mean,0.106,0.117,2.984
+Fwd Packets/s,0.097,0.113,1.787
+Flow Bytes/s,0.114,0.111,1.681
+Flow Packets/s,0.1,0.101,1.573
+Fwd Packet Length Max,0.111,0.101,11.958
+Flow IAT Mean,0.099,0.097,1.423
+Average Packet Size,0.113,0.094,8.243
+Packet Length Mean,0.103,0.087,8.03
+Bwd Packets/s,0.073,0.085,1.686
+Subflow Bwd Bytes,0.093,0.084,7.778
+Total Length of Bwd Packets,0.093,0.084,7.778
+Flow Duration,0.051,0.066,1.964
+Fwd IAT Total,0.059,0.065,2.975
+Bwd Header Length,0.085,0.063,8.83
+Total Backward Packets,0.088,0.056,3.76
+Fwd Packet Length Std,0.05,0.041,4.818
+Bwd IAT Mean,0.047,0.036,4.602
+Total Length of Fwd Packets,0.05,0.036,8.709
+Subflow Fwd Bytes,0.05,0.036,8.709
+Bwd IAT Max,0.047,0.032,5.328
+Bwd IAT Total,0.043,0.031,5.371
+Fwd Header Length,0.044,0.03,4.67
+Total Fwd Packets,0.054,0.03,2.757
+Bwd IAT Std,0.033,0.025,1.653
+Bwd Packet Length Min,0.035,0.022,4.937
+Min Packet Length,0.027,0.017,4.913
+Fwd Packet Length Min,0.024,0.016,4.935
+Bwd IAT Min,0.015,0.012,0.436
+Avg Fwd Segment Size,0.014,0.009,11.659
+Fwd Packet Length Mean,0.014,0.009,11.659
+Fwd IAT Min,0.014,0.009,0.822
+Flow IAT Min,0.012,0.007,1.242
+Active Mean,0.002,0.007,0.236
+min_seg_size_forward,0.002,0.006,6.446
+Active Min,0.002,0.006,0.289
+act_data_pkt_fwd,0.005,0.006,1.888
+Active Max,0.005,0.005,0.194
+Active Std,0.008,0.002,1.162
+Down/Up Ratio,0.01,0.002,0.14
+Idle Std,0.006,0.001,0.0
+Protocol,0.0,0.0,0.005
+Fwd PSH Flags,0.0,0.0,0.0
+ECE Flag Count,0.0,0.0,0.0
+ACK Flag Count,0.0,0.0,0.0
+URG Flag Count,0.0,0.0,0.0
+RST Flag Count,0.0,0.0,0.0
+FIN Flag Count,0.0,0.0,0.0
+Fwd URG Flags,0.0,0.0,0.0
+PSH Flag Count,0.0,0.0,0.0
