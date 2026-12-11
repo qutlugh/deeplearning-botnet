@@ -76,7 +76,8 @@ AMD Ryzen 7 7435HS (8C/16T), 23.7 GB RAM, NVIDIA RTX 4060 Laptop GPU (8 GB), Win
 
 ## Layout
 ```
-src/        config, loading/cleaning (data.py), splitting (split.py), features & preprocessing (features.py)
+src/        config, loading/cleaning (data.py), splitting (split.py), features & preprocessing (features.py),
+            metrics & threshold selection (metrics.py), timing (timing.py), MLP (models.py, train_mlp.py)
 notebooks/  one notebook per assignment part
 tools/      notebook builders
 results/    figures/ and tables/ produced by the notebooks

@@ -25,7 +25,7 @@
 | 3 | Part B — классические модели | ✅ выполнено | ✅ `Part B: Logistic Regression and HGB baselines` |
 | 4 | Part C — PyTorch MLP | ✅ выполнено | ✅ `Part C: PyTorch residual MLP with threshold calibration` |
 | 5 | Part D — бенчмарк, сдвиг, ошибки | ✅ выполнено | ✅ `Part D: multi-seed benchmark, regime shift and error analysis` |
-| 6 | Оформление и сдача | 🟡 README создан | ⬜ |
+| 6 | Оформление и сдача | ✅ (Team и GenAI — вручную перед сдачей) | ✅ `Final: README cleanup and plan status` |
 | 7 | Подготовка к защите | ⬜ | — |
 
 ---
@@ -44,7 +44,7 @@
 | 3 | `Part B: Logistic Regression and HGB baselines` |
 | 4 | `Part C: PyTorch residual MLP with threshold calibration` |
 | 5 | `Part D: multi-seed benchmark, regime shift and error analysis` |
-| 6 | `Final: README, disclosure, cleanup` |
+| 6 | `Final: README cleanup and plan status` |
 
 5. Отметить в таблице «Текущий статус», что коммит сделан.
 
@@ -323,25 +323,25 @@ deeplearning-botnet/
 
 ---
 
-## 6. Оформление и сдача — 🟡 частично
+## 6. Оформление и сдача — ✅ выполнено (кроме пунктов, которые заполняешь ты)
 
 ### 6.1 README.md
 - [x] 6.1.1 Описание задачи, результаты Part A, таблица статусов.
 - [x] 6.1.2 Инструкция по воспроизведению.
 - [x] 6.1.3 Железо и ограничения по ресурсам.
 - [x] 6.1.4 Ссылки на источники.
-- [~] 6.1.5 Generative AI disclosure — черновик есть, нужно проверить и дополнить тебе.
-- [ ] 6.1.6 Состав команды и распределение работы.
+- [~] 6.1.5 Generative AI disclosure — черновик есть; пропущено по решению автора, заполнить вручную перед сдачей.
+- [~] 6.1.6 Состав команды и распределение работы — пропущено по решению автора, заполнить вручную перед сдачей.
 - [x] 6.1.7 Итоговая таблица метрик (после Part D).
 
 ### 6.2 Качество ноутбуков
 - [x] 6.2.1 Ноутбуки выполняются сверху вниз без ошибок (01–04).
 - [x] 6.2.2 Выводы в markdown на английском (01–04).
-- [ ] 6.2.3 Цифры в тексте совпадают с таблицами (финальная сверка).
+- [x] 6.2.3 Цифры в тексте совпадают с таблицами (финальная сверка README ↔ `results/tables`).
 - [x] 6.2.4 Seeds зафиксированы.
 
 ### 6.3 Git
-- [ ] 6.3.1 Коммиты по частям — см. «Правило коммитов».
+- [x] 6.3.1 Коммиты по частям — см. «Правило коммитов».
 - [x] 6.3.2 `data/` и чекпоинты исключены в `.gitignore`.
 
 ### 6.4 Сдача в Moodle
@@ -349,7 +349,7 @@ deeplearning-botnet/
 - [ ] 6.4.2 Одна загрузка на команду.
 
 ### 6.5 Финальный коммит
-- [ ] 6.5.1 `git commit -m "Final: README, disclosure, cleanup"`.
+- [x] 6.5.1 `git commit -m "Final: README cleanup and plan status"`.
 
 ---
 
