@@ -12,7 +12,7 @@ The step-by-step plan is in [PLAN.md](PLAN.md).
 | A — EDA, leakage audit, split | `notebooks/01_eda_leakage_split.ipynb` | done |
 | B — Classical baselines | `notebooks/02_classical_baselines.ipynb` | done |
 | C — PyTorch MLP | `notebooks/03_mlp_training.ipynb` | done |
-| D — Multi-seed, shift, errors | `notebooks/04_benchmark_shift_errors.ipynb` | todo |
+| D — Multi-seed, shift, errors | `notebooks/04_benchmark_shift_errors.ipynb` | done |
 
 ## Key Part A results
 - 2,830,743 flows after removing 288,602 empty padding rows. Classes: 80.3 % BENIGN and 14 attack types (Heartbleed has 11 flows).
@@ -33,6 +33,30 @@ The step-by-step plan is in [PLAN.md](PLAN.md).
 | PyTorch residual MLP | lr 3e-3, wd 1e-3, dropout 0.2, cosine, BCE(pos_weight), 560,769 params | 0.982 | 0.996 | 0.775 | 0.009 % | 98.6 (GPU) | 0.42 GPU / 4.81 CPU |
 
 No model detects Bot once the port and TCP-window fingerprints are removed. The validation max-F1 thresholds (HGB 0.995, MLP 0.994) transfer poorly to the later minutes covered by test. In the MLP ablations over 3 seeds, all variants fall within noise (0.990–0.992 val PR-AUC); cosine annealing halves the seed variance. Multi-seed test statistics are in Part D.
+
+## Final benchmark (Part D, test set, mean ± std over seeds 42 / 1024 / 2026)
+| | LogReg | HGB | MLP |
+|---|---|---|---|
+| **PR-AUC** | 0.6134 | **0.9885 ± 0.0003** | 0.9774 ± 0.0039 |
+| Precision | 0.6022 | 0.9968 ± 0.0003 | 0.9948 ± 0.0010 |
+| Recall | 0.6617 | 0.7704 ± 0.0136 | 0.7644 ± 0.0089 |
+| Macro F1 / Weighted F1 | 0.810 / 0.981 | 0.933 / 0.994 | 0.931 / 0.994 |
+| FPR | 1.14 % | 0.01 % | 0.01 % |
+| Train time | 46.8 s (CPU) | 9.1 s (CPU) | 71 s (GPU) |
+| Inference, ms / 1k flows | 0.034 (CPU) | 1.23 (CPU) | 0.42 (GPU) · 4.16 (CPU) |
+| Trainable params | 64 | — (85 trees) | 560,769 |
+
+**Regime shift:**
+- **Unseen DDoS** (PR-AUC): HGB 0.980 > MLP 0.928 > LogReg 0.902. At the locked thresholds, recall is only 1.4 % (HGB) and 16 % (MLP).
+- **Gaussian noise σ = 0.1:** MLP 0.971 vs HGB 0.803.
+- **Traffic slowed 10×:** MLP 0.92 vs HGB 0.82.
+- **Float rounding alone** changes 610 HGB attack scores, and none of the MLP's.
+
+**Errors:**
+- Bot is not detectable per flow without fingerprints.
+- False alarms are benign micro-bursts and idle connections.
+- The models disagree on out-of-range flows: constant extrapolation in trees vs linear extrapolation in the MLP.
+- An FPR-budget threshold (≤ 0.1 % on validation) would raise test recall to 0.93 (HGB) / 0.91 (MLP).
 
 ## Reproduce
 ```powershell
