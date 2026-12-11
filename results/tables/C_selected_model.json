@@ -1,0 +1,31 @@
+{
+ "variant": "residual + cosine + BCE(pos_weight)",
+ "threshold": 0.994,
+ "best_epoch": 28,
+ "best_val_pr_auc": 0.9921786398679857,
+ "epochs_run": 30,
+ "train_s": 98.56449160000193,
+ "params": 560769,
+ "pos_weight": 7.835556507110596,
+ "device": "cuda",
+ "config": {
+  "lr": 0.003,
+  "weight_decay": 0.001,
+  "width": 256,
+  "n_blocks": 2,
+  "bottleneck": 64,
+  "dropout": 0.2,
+  "norm": "layer",
+  "residual": true,
+  "loss": "bce",
+  "focal_alpha": 0.75,
+  "focal_gamma": 2.0,
+  "batch_size": 2048,
+  "max_epochs": 30,
+  "patience": 6,
+  "min_delta": 0.0001,
+  "scheduler": "cosine",
+  "seed": 42,
+  "extra": {}
+ }
+}

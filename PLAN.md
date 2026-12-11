@@ -23,8 +23,8 @@
 | 1 | Подготовка окружения и репозитория | ✅ выполнено (кроме п. 1.4.3, его заполняешь ты) | ✅ в коммите Part A |
 | 2 | Part A — данные, утечки, сплит | ✅ выполнено | ✅ `Part A: EDA, leakage audit and leakage-free split` |
 | 3 | Part B — классические модели | ✅ выполнено | ✅ `Part B: Logistic Regression and HGB baselines` |
-| 4 | Part C — PyTorch MLP | 🟡 код модели и обучения написан (`src/models.py`, `src/train_mlp.py`), ноутбук не начат | ⬜ |
-| 5 | Part D — бенчмарк, сдвиг, ошибки | ⬜ не начато | ⬜ |
+| 4 | Part C — PyTorch MLP | ✅ выполнено | ✅ `Part C: PyTorch residual MLP with threshold calibration` |
+| 5 | Part D — бенчмарк, сдвиг, ошибки | 🟡 генератор ноутбука написан (`tools/build_nb04.py`), не запускался | ⬜ |
 | 6 | Оформление и сдача | 🟡 README создан | ⬜ |
 | 7 | Подготовка к защите | ⬜ | — |
 
@@ -82,15 +82,15 @@ deeplearning-botnet/
 │   ├── data.py                  # ✅ загрузка, очистка схемы, отчёты NaN/Inf/константы
 │   ├── split.py                 # ✅ группы, сегменты, сессии, сплит, дедупликация
 │   ├── features.py              # ✅ решения по признакам, препроцессор, PSI
-│   ├── models.py                # 🟡 MLP (nn.Module), FocalLoss — написан, Part C
-│   ├── train_mlp.py             # 🟡 цикл обучения, early stopping — написан, Part C
+│   ├── models.py                # ✅ MLP (nn.Module), FocalLoss — Part C
+│   ├── train_mlp.py             # ✅ цикл обучения, early stopping — Part C
 │   ├── metrics.py               # ✅ PR-AUC, F1, FPR, подбор порога — Part B
 │   └── timing.py                # ✅ замер train time / inference latency — Part B
 ├── tools/                       # ✅ скрипты, генерирующие ноутбуки (build_nb01.py, ...)
 ├── notebooks/
 │   ├── 01_eda_leakage_split.ipynb      # ✅ Part A
 │   ├── 02_classical_baselines.ipynb    # ✅ Part B
-│   ├── 03_mlp_training.ipynb           # ⬜ Part C
+│   ├── 03_mlp_training.ipynb           # ✅ Part C
 │   └── 04_benchmark_shift_errors.ipynb # ⬜ Part D
 └── results/
     ├── figures/                 # все графики (png)
@@ -237,36 +237,49 @@ deeplearning-botnet/
 
 ---
 
-## 4. Part C: PyTorch MLP (7 баллов) — ⬜ не начато
+## 4. Part C: PyTorch MLP (7 баллов) — ✅ выполнено
 
-**Ноутбук:** `03_mlp_training.ipynb`. Код модели в `src/models.py`, обучение в `src/train_mlp.py`.
+**Ноутбук:** `notebooks/03_mlp_training.ipynb` (генерируется `tools/build_nb03.py`). Код модели в `src/models.py`, обучение в `src/train_mlp.py`.
 
-### 4.1 Архитектура
-- [ ] 4.1.1 Свой `nn.Module`: Linear → Norm → GELU → Dropout → 2 residual-блока → bottleneck → логит.
-- [ ] 4.1.2 Требования: ≥2 скрытых слоя, GELU/SiLU/ReLU, BatchNorm1d/LayerNorm, Dropout.
-- [ ] 4.1.3 Обоснованное решение: residual-связи и/или cosine annealing LR. Ablation «с residual / без».
-- [ ] 4.1.4 Подсчёт обучаемых параметров.
+### 4.1 Архитектура — ✅
+- [x] 4.1.1 `FlowMLP(nn.Module)`: 63 → 256 → 2 residual-блока (256→512→256, pre-norm) → bottleneck 64 → 1 логит.
+- [x] 4.1.2 Требования выполнены: ≥2 скрытых слоя, GELU, LayerNorm, Dropout. LayerNorm выбран вместо BatchNorm и обоснован: доля атак в батче плавает.
+- [x] 4.1.3 Архитектурные решения: residual-связи + bottleneck + cosine annealing LR. Сравнения на 3 seed'ах.
+- [x] 4.1.4 Параметров: **560 769** (у обычного MLP — 166 529).
 
-### 4.2 Обучение и дисбаланс
-- [ ] 4.2.1 AdamW.
-- [ ] 4.2.2 `BCEWithLogitsLoss(pos_weight = n_neg/n_pos по train)`; дополнительно focal loss (γ=2) для сравнения.
-- [ ] 4.2.3 Тюнинг `lr` и `weight_decay` (+ dropout, ширина) на validation.
-- [ ] 4.2.4 Early stopping по val PR-AUC с patience и **восстановлением лучшего чекпоинта**.
-- [ ] 4.2.5 **Кривые обучения**: train/val loss, val PR-AUC, отметка лучшей эпохи.
+### 4.2 Обучение и дисбаланс — ✅
+- [x] 4.2.1 AdamW.
+- [x] 4.2.2 `BCEWithLogitsLoss(pos_weight = 7.84)` по train. Для сравнения focal loss (α 0.75, γ 2) и BCE без весов.
+- [x] 4.2.3 Подбор на val: сетка `lr` × `wd` 3×3, затем dropout → **lr 3e-3, wd 1e-3, dropout 0.2**.
+- [x] 4.2.4 Early stopping по val PR-AUC (patience 6) с восстановлением лучшего чекпоинта (эпоха 28 из 30).
+- [x] 4.2.5 Кривые обучения: loss, val PR-AUC, LR → `results/figures/C_learning_curves.png`.
+- [x] 4.2.6 Сравнения на 3 seed'ах (val PR-AUC mean ± std):
+  - выбранная: residual + cosine + BCE(pw) 0.9911 ± 0.0010;
+  - focal 0.9899 ± 0.0006;
+  - без весов 0.9919 ± 0.0002 (эталон, к выбору не допускается);
+  - обычный MLP 0.9905 ± 0.0009;
+  - LR без cosine 0.9908 ± 0.0019.
+- [x] 4.2.7 Правило выбора: лучшее среднее среди вариантов, **выполняющих требования** (loss с учётом дисбаланса).
 
-### 4.3 Выбор порога
-- [ ] 4.3.1 Перебор порогов на validation: Precision, Recall, F1, FPR.
-- [ ] 4.3.2 Зафиксированное правило: например, max Recall при FPR ≤ 1 % или max F1.
-- [ ] 4.3.3 График порог → метрики с отмеченной точкой.
-- [ ] 4.3.4 Порог зафиксирован для test; сравнение с 0.5.
+### 4.3 Выбор порога — ✅
+- [x] 4.3.1 Свип порогов на val (то же правило max F1, что у LogReg/HGB).
+- [x] 4.3.2 Порог t = 0.994 зафиксирован. Альтернативы: FPR ≤ 0.1 % → t = 0.67; 0.5.
+- [x] 4.3.3 График порог → метрики (`C_threshold_sweep.png`).
+- [x] 4.3.4 Test: **PR-AUC 0.982**, Precision 0.996, Recall 0.775, FPR 0.009 %.
 
-### 4.4 Результаты
-- [ ] 4.4.1 Таблица тюнинга, кривые, график порога, число параметров, время.
+### 4.4 Результаты — ✅
+- [x] 4.4.1 Время: обучение 98.6 s (GPU), инференс 0.42 мс/1k (GPU) и 4.81 мс/1k (CPU).
+- [x] 4.4.2 Таблицы → `results/tables/C_*.csv`, веса → `results/checkpoints/mlp_seed42.pt`, вероятности → `data/processed/preds/MLP_*.npy`.
+- [x] 4.4.3 Главные выводы:
+  - все варианты в пределах шума (0.989–0.993);
+  - веса в loss влияют на калибровку и порог, но не на ранжирование;
+  - cosine вдвое снижает разброс по seed'ам;
+  - порог снова плохо переносится на test (Slowhttptest 26 %, PortScan 42 %, Bot 0 %).
 
-### 4.5 Коммит Part C
-- [ ] 4.5.1 Перезапуск ноутбука 03 с нуля.
-- [ ] 4.5.2 Обновить статусы в PLAN.md и README.md.
-- [ ] 4.5.3 `git commit -m "Part C: PyTorch residual MLP with threshold calibration"`.
+### 4.5 Коммит Part C — ✅
+- [x] 4.5.1 Перезапуск ноутбука 03 с нуля.
+- [x] 4.5.2 Обновить статусы в PLAN.md и README.md.
+- [x] 4.5.3 `git commit -m "Part C: PyTorch residual MLP with threshold calibration"`.
 
 ---
 
@@ -315,8 +328,8 @@ deeplearning-botnet/
 - [ ] 6.1.7 Итоговая таблица метрик (после Part D).
 
 ### 6.2 Качество ноутбуков
-- [~] 6.2.1 Ноутбуки выполняются сверху вниз без ошибок (01 — да).
-- [~] 6.2.2 Выводы в markdown на английском (01 — да).
+- [~] 6.2.1 Ноутбуки выполняются сверху вниз без ошибок (01, 02, 03 — да).
+- [~] 6.2.2 Выводы в markdown на английском (01, 02, 03 — да).
 - [ ] 6.2.3 Цифры в тексте совпадают с таблицами (финальная сверка).
 - [x] 6.2.4 Seeds зафиксированы.
 
@@ -362,11 +375,11 @@ deeplearning-botnet/
 - [x] (B) LogReg: `C` подобран на val, учтён дисбаланс
 - [x] (B) Деревья: depth/leaf/lr подобраны на val
 - [x] (B) Train time (s) и ms/1000 flows для обеих моделей
-- [ ] (C) `nn.Module`, ≥2 скрытых слоя, norm, dropout, обоснованная «фишка»
-- [ ] (C) AdamW, `lr` и `wd` подобраны на val, взвешенный или focal loss
-- [ ] (C) Early stopping по val PR-AUC с восстановлением чекпоинта
-- [ ] (C) Кривые обучения
-- [ ] (C) Порог подобран на val и зафиксирован для test
+- [x] (C) `nn.Module`, ≥2 скрытых слоя, norm, dropout, обоснованная «фишка»
+- [x] (C) AdamW, `lr` и `wd` подобраны на val, взвешенный или focal loss
+- [x] (C) Early stopping по val PR-AUC с восстановлением чекпоинта
+- [x] (C) Кривые обучения
+- [x] (C) Порог подобран на val и зафиксирован для test
 - [ ] (D) ≥3 seed'а, mean ± std, все метрики + вычислительная стоимость + число параметров
 - [ ] (D) Стресс-тест на сдвиг с выводами о деградации
 - [ ] (D) Матрицы ошибок + ≥3 конкретных разбора с объяснением «почему»
