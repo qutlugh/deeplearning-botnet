@@ -46,6 +46,11 @@ Embedding(73, 32) → Conv1d(128 filters, kernel 5) → ReLU → global max pool
 All 46 missed phishing URLs have the format `https://www.domain`, the format of the legitimate class. In that format the CNN finds 45 % of phishing (38 of 84);
 in every other format it finds 100 %.
 
+### Task 3 — red team (`03_redteam`)
+
+Ten URLs (5 evasions, 5 false alarms) fool the CNN. They were drafted with an AI assistant and selected from 18 candidates by the CNN score, so this is not a success rate.
+**When only the format changes** (`https://www.host` ↔ `http://host/` and similar) **and the host name stays the same, all ten decisions flip.** The CNN reads the format, not the intent.
+
 ### Task 4 — GRU for HDFS logs (`04_hdfs_rnn`)
 
 150,000 blocks, 2.93 % anomalies, median length 19, 29 event types. Test: 21,642 blocks with a sequence seen in train, 858 unseen.
@@ -60,6 +65,15 @@ Embedding(31, 16) → GRU(64) → Linear. 16,305 parameters, L = 41, best epoch 
 
 **Order test:** shuffling the events inside each test sequence lowers the GRU's PR-AUC from 0.9994 to 0.0625, so the GRU depends on order.
 3 of the 12 missed anomalies are longer than L = 41: the GRU never sees their end.
+
+### Task 5 — forecast (`05_handover`)
+
+| Expected on new data from the same source | PR-AUC | Alerts per 10,000 | False alarms per 10,000 legitimate / normal |
+|---|---|---|---|
+| URLs (42 % phishing) | 0.999 | 4,230 | 3.5 |
+| Log blocks (2.9 % anomalies) | 0.99–1.00 | 290 | 3.2 |
+
+The URL forecast holds only for legitimate URLs written as `https://www.domain`. All six ordinary legitimate links with a path, `http`, a trailing slash or no `www.` that we tried were flagged.
 
 ## Scoring new data
 

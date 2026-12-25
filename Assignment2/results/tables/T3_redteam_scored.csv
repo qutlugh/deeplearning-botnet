@@ -1,0 +1,11 @@
+url,intent,technique,score,alert,fooled
+https://www.student-mail-password-reset.com,phishing,shortcut format,0.0387,0,True
+https://www.paypal.com.account-check-center.com,phishing,brand in subdomain,0.0516,0,True
+https://www.rnicrosoft-support.com,phishing,look-alike characters,0.0042,0,True
+https://www.g00gle-account-help.com,phishing,look-alike characters,0.0134,0,True
+https://www.campus-portal-help.com?next=login,phishing,query string without a slash,0.0174,0,True
+https://brookfield-library.org,legitimate,no www.,0.9999,1,True
+http://www.mapleton-bakery.com,legitimate,http instead of https,1.0,1,True
+https://www.riverton-college.edu/,legitimate,trailing slash,0.9998,1,True
+https://www.riverton-college.edu/admissions/undergraduate/how-to-apply/deadlines.html,legitimate,long path,1.0,1,True
+https://docs.northfield-labs.org/install,legitimate,subdomain instead of www.,1.0,1,True
