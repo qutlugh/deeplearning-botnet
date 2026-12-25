@@ -121,11 +121,11 @@
 **Коммит:** ноутбук 01, `results/tables/`, `README.md`, `PLAN.md` → `A2 Task 1: TF-IDF baseline tuned on validation`
 
 ### 1.4 Format check и ответы
-- [ ] Нормализовать URL: нижний регистр, убрать `http://`, `https://`, начальный `www.`, конечный `/`
-- [ ] Один раз переобучить baseline с тем же C, сравнить validation PR-AUC
-- [ ] Ответ: почему делим по домену, а не по URL?
-- [ ] Ответ: какой shortcut найден и что format check говорит о датасете?
-- [ ] Перезапустить ноутбук с нуля
+- [x] Нормализовать URL: нижний регистр, убрать `http://`, `https://`, начальный `www.`, конечный `/`
+- [x] Один раз переобучить baseline с тем же C, сравнить validation PR-AUC
+- [x] Ответ: почему делим по домену, а не по URL?
+- [x] Ответ: какой shortcut найден и что format check говорит о датасете?
+- [x] Перезапустить ноутбук с нуля
 - [ ] 📸 Скриншот: результат format check
 
 **Коммит:** ноутбук 01, `results/tables/`, `README.md`, `PLAN.md` → `A2 Task 1: format check and answers`, затем `git push`
@@ -379,3 +379,4 @@
 | 25.12 | 1.1 | 235 795 URL, 42,8 % фишинг, 220 086 доменов. Shortcut: 100 % легитимных начинаются с `https://www.` (фишинг — 2,4 %); правило само даёт F1 0,988 | `A2 Task 1: URL data overview and shortcut analysis` |
 | 25.12 | 1.2 | 165 452 / 35 380 / 34 963 строк, 0 общих доменов. После удаления `www.` совпадают 206 / 207 / 31 доменов: остаточное пересечение, указать в ограничениях | `A2 Task 1: domain-grouped split with zero overlap` |
 | 25.12 | 1.3 | C = 10, validation PR-AUC 0,9992, порог 0,218. Словарь 200 000 n-грамм из 1,73 млн, файл 2,5 МБ | `A2 Task 1: TF-IDF baseline tuned on validation` |
+| 25.12 | 1.4 | После нормализации PR-AUC 0,999 → 0,946, FPR 0,05 % → 4,1 %: большая часть качества — формат записи URL | `A2 Task 1: format check and answers` |

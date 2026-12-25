@@ -20,3 +20,16 @@ Not included. Put these four files in `data/raw/`:
 Labels everywhere: 1 = phishing / anomaly, 0 = legitimate / normal. Seed: 42.
 
 ## Results
+
+### Task 1 — data, split, baseline (`01_urls_baseline`)
+
+235,795 URLs, 42.8 % phishing, 220,086 domains. Split by domain: 165,452 / 35,380 / 34,963 rows, 0 shared domains
+(about 200 per split pair are still shared if `www.` is ignored).
+
+**Shortcut:** 100 % of legitimate URLs start with `https://www.` and have nothing after the domain; only 2.4 % of phishing URLs start that way.
+This rule alone gives F1 = 0.988 with no false alarms.
+
+| Baseline on validation (TF-IDF 3–5, C = 10) | PR-AUC | F1 | Precision | Recall | FPR |
+|---|---|---|---|---|---|
+| Raw URL | 0.9992 | 0.9971 | 0.9993 | 0.9949 | 0.05 % |
+| Normalised URL (format check) | 0.9457 | 0.8711 | 0.9369 | 0.8140 | 4.08 % |
