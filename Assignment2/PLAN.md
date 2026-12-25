@@ -210,17 +210,17 @@
 **Коммит:** `src/`, ноутбук 04, `README.md`, `PLAN.md` → `A2 Task 4: HDFS sample and sequence statistics`
 
 ### 4.2 Сплит и seen/unseen
-- [ ] 70/15/15 по блокам, стратификация по метке, seed 42
-- [ ] Посчитать test-блоки seen и unseen (есть ли точно такая последовательность в train)
-- [ ] Указать число аномалий среди unseen: если их мало, метрики на unseen неустойчивы
+- [x] 70/15/15 по блокам, стратификация по метке, seed 42
+- [x] Посчитать test-блоки seen и unseen (есть ли точно такая последовательность в train)
+- [x] Указать число аномалий среди unseen: если их мало, метрики на unseen неустойчивы
 - [ ] 📸 Скриншот: счётчики seen/unseen
 
 **Коммит:** `src/`, ноутбук 04, `README.md`, `PLAN.md` → `A2 Task 4: stratified block split, seen vs unseen sequences`
 
 ### 4.3 Baseline по количеству событий
-- [ ] Вектор количества событий, словарь только из train
-- [ ] Логистическая регрессия, `class_weight="balanced"`
-- [ ] Порог на validation, сохранить модель и порог
+- [x] Вектор количества событий, словарь только из train
+- [x] Логистическая регрессия, `class_weight="balanced"`
+- [x] Порог на validation, сохранить модель и порог
 
 **Коммит:** `src/`, ноутбук 04, `README.md`, `PLAN.md` → `A2 Task 4: event-count baseline`
 
@@ -384,3 +384,4 @@
 | 25.12 | 2.3 | Лучшая эпоха 5, остановка после 7-й; validation PR-AUC 0,9992 | `A2 Task 2: CNN training with early stopping` |
 | 25.12 | 2.4 | Test: CNN F1 0,9982 (7 FP, 46 FN), TF-IDF F1 0,9978 (12 FP, 53 FN). Все 46 пропусков — формат `https://www.домен` | `A2 Task 2: single test evaluation, CNN vs TF-IDF` |
 | 25.12 | 4.1 | 150 000 блоков, 4 392 аномалии (2,93 %), длина: медиана 19, 95 % — 28, максимум 298; 29 событий | `A2 Task 4: HDFS sample and sequence statistics` |
+| 25.12 | 4.2,4.3 | 105 000 / 22 500 / 22 500; test: 21 642 seen, 858 unseen (167 аномалий). Baseline: validation PR-AUC 0,942, порог 0,667 | `A2 Task 4: block split, seen vs unseen sequences, event-count baseline` |
