@@ -1,0 +1,11 @@
+# Python 3.12. GPU build used here: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+# The CPU build works too; predict.py always runs on the CPU.
+torch==2.11.0
+scikit-learn==1.10.0
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+joblib==1.6.0
+jupyter==1.1.1
+nbconvert==7.18.0
+ipykernel==7.4.0

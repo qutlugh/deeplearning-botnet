@@ -65,7 +65,7 @@
 **Коммит:** `PLAN.md`, `Assignment2_DLC.pdf` → `A2: add assignment text and work plan`
 
 ### 0.2 Вопросы преподавателю (делаешь ты)
-- [ ] Разрешён ли генеративный ИИ в этом задании?
+- [x] Разрешён ли генеративный ИИ? **Да, разрешён на курсе** (ответ от 25.12); использование раскрываем в Appendix B
 - [ ] Что такое case pack / hidden case files и где их взять? В PDF нет ни ссылки, ни инструкции
 - [ ] Как из 10 баллов за задания складываются 25?
 - [ ] Определить `<TeamName>` и состав команды
@@ -73,12 +73,12 @@
 **Коммит:** `PLAN.md` (ответы записать в журнал) → `A2: record instructor clarifications`
 
 ### 0.3 Структура и окружение
-- [ ] Создать папки `src/`, `notebooks/`, `models/`, `results/figures/`, `results/tables/`, `report/screenshots/`
-- [ ] Использовать готовое окружение `C:\Users\qwert\.venvs\dlc-a1` (Python 3.12, PyTorch 2.11, scikit-learn 1.10)
-- [ ] `requirements.txt` с **точными версиями**
-- [ ] `src/config.py`: пути, `SEED = 42`, `set_seed()`
-- [ ] `src/metrics.py`: PR-AUC, F1, precision, recall, FPR, выбор порога по максимуму F1
-- [ ] Черновик `README.md`: порядок запуска, куда положить датасеты
+- [x] Создать папки `src/`, `notebooks/`, `models/`, `results/figures/`, `results/tables/`, `report/screenshots/`
+- [x] Использовать готовое окружение `C:\Users\qwert\.venvs\dlc-a1` (Python 3.12, PyTorch 2.11, scikit-learn 1.10)
+- [x] `requirements.txt` с **точными версиями**
+- [x] `src/config.py`: пути, `SEED = 42`, `set_seed()`
+- [x] `src/metrics.py`: PR-AUC, F1, precision, recall, FPR, выбор порога по максимуму F1
+- [x] Черновик `README.md`: порядок запуска, куда положить датасеты
 
 **Коммит:** `src/`, `requirements.txt`, `README.md`, `PLAN.md` → `A2: project skeleton, config and metrics`
 
@@ -104,7 +104,7 @@
 - [ ] Указать фактические доли строк и классов: сплит делит домены, а не строки
 - [ ] `assert`: между тремя сплитами 0 общих доменов
 - [ ] Дополнительно проверить пересечение после приведения доменов к одному виду (`www.example.com` и `example.com` — разные значения `Domain`)
-- [ ] Сохранить индексы сплитов в `data/processed/`: их использует и CNN
+- [ ] Сплит считается функцией `add_split()` с seed 42, поэтому во всех ноутбуках он одинаковый и файл с индексами не нужен
 - [ ] 📸 Скриншот: проверка нулевого пересечения
 
 **Коммит:** ноутбук 01, `src/`, `README.md`, `PLAN.md` → `A2 Task 1: domain-grouped split with zero overlap`
@@ -375,3 +375,4 @@
 | Дата | Пункт | Что сделано, главные числа | Сообщение коммита |
 |---|---|---|---|
 | 25.12 | 0.1 | 4 CSV в `data/raw/`, контрольные суммы совпали. URL: 235 795. HDFS: 575 061 блок, 16 838 аномалий (2,9 %) | `A2: add assignment text and work plan` |
+| 25.12 | 0.3 | Каркас: `config`, `metrics`, `urls`, `models`, `train`; окружение из Assignment1 | `A2: project skeleton, config and metrics` |
