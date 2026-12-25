@@ -200,11 +200,11 @@
 Ноутбук: `notebooks/04_hdfs_rnn.ipynb`
 
 ### 4.1 Данные и статистика
-- [ ] Из `Event_traces.csv` взять **только** `BlockId` и `Features`: колонка `Label` там содержит ответ, `Type`, `TimeInterval` и `Latency` не нужны
-- [ ] Метку взять из `anomaly_label.csv`, соединить по `BlockId`
-- [ ] Стратифицированная выборка 150 000 блоков (seed 42)
-- [ ] Превратить `Features` в список событий
-- [ ] Указать баланс классов, длину (медиана, 95-й перцентиль, максимум), число разных событий
+- [x] Из `Event_traces.csv` взять **только** `BlockId` и `Features`: колонка `Label` там содержит ответ, `Type`, `TimeInterval` и `Latency` не нужны
+- [x] Метку взять из `anomaly_label.csv`, соединить по `BlockId`
+- [x] Стратифицированная выборка 150 000 блоков (seed 42)
+- [x] Превратить `Features` в список событий
+- [x] Указать баланс классов, длину (медиана, 95-й перцентиль, максимум), число разных событий
 - [ ] 📸 Скриншот: статистика
 
 **Коммит:** `src/`, ноутбук 04, `README.md`, `PLAN.md` → `A2 Task 4: HDFS sample and sequence statistics`
@@ -383,3 +383,4 @@
 | 25.12 | 2.1,2.2 | 71 символ в словаре, L = 75 (95-й перцентиль), 23 073 параметра | `A2 Task 2: URL encoding and character-level CNN model` |
 | 25.12 | 2.3 | Лучшая эпоха 5, остановка после 7-й; validation PR-AUC 0,9992 | `A2 Task 2: CNN training with early stopping` |
 | 25.12 | 2.4 | Test: CNN F1 0,9982 (7 FP, 46 FN), TF-IDF F1 0,9978 (12 FP, 53 FN). Все 46 пропусков — формат `https://www.домен` | `A2 Task 2: single test evaluation, CNN vs TF-IDF` |
+| 25.12 | 4.1 | 150 000 блоков, 4 392 аномалии (2,93 %), длина: медиана 19, 95 % — 28, максимум 298; 29 событий | `A2 Task 4: HDFS sample and sequence statistics` |
