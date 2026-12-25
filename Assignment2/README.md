@@ -1,7 +1,7 @@
 # Assignment 2 — Operation Night Shift
 
 Two deep learning detectors for a SOC: a character-level CNN for phishing URLs and an LSTM/GRU for anomalous HDFS log sequences.
-Assignment text: [Assignment2_DLC.pdf](Assignment2_DLC.pdf). Work plan and log (in Russian): [PLAN.md](PLAN.md).
+The assignment text (`Assignment2_DLC.pdf`) and the work log (`PLAN.md`, in Russian) are in the Git repository.
 
 ## Datasets
 
@@ -17,7 +17,21 @@ Not included. Put these four files in `data/raw/`:
 1. `pip install -r requirements.txt`
 2. Run the notebooks in order: `01_urls_baseline`, `02_char_cnn`, `03_redteam`, `04_hdfs_rnn`, `05_handover`.
 
+Notebooks 01, 02 and 04 write the models to `models/`; notebooks 03 and 05 and `predict.py` read them. With the saved models, `predict.py` works without the datasets.
+Each notebook took about 1.5 minutes or less on an RTX 4060 Laptop GPU; the CPU also works but is slower.
+
 Labels everywhere: 1 = phishing / anomaly, 0 = legitimate / normal. Seed: 42.
+
+## Files
+
+| Path | Content |
+|---|---|
+| `src/` | data loading, splits, models, training, metrics |
+| `notebooks/` | the five executed notebooks |
+| `models/` | CNN and GRU checkpoints (`.pt`, with vocabulary, length and threshold), both baselines (`.joblib`). In the Moodle archive only, not in Git |
+| `results/` | tables, figures, `predict.py` outputs |
+| `redteam_urls.csv` | the red-team URLs |
+| `tools/` | scripts that build the notebooks, screenshots, report and archive. **Rebuilding a notebook overwrites manual edits** |
 
 ## Results
 
