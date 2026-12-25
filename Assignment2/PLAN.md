@@ -137,15 +137,15 @@
 Ноутбук: `notebooks/02_char_cnn.ipynb`
 
 ### 2.1 Кодирование URL
-- [ ] Словарь символов только из train: 0 = padding, 1 = unknown
-- [ ] Выбрать L по длинам URL в train (например, 95-й перцентиль)
-- [ ] Обрезка и padding до L, `Dataset` и `DataLoader` (batch 256)
+- [x] Словарь символов только из train: 0 = padding, 1 = unknown
+- [x] Выбрать L по длинам URL в train (например, 95-й перцентиль)
+- [x] Обрезка и padding до L, `Dataset` и `DataLoader` (batch 256)
 
 **Коммит:** `src/`, ноутбук 02, `PLAN.md` → `A2 Task 2: character vocabulary and URL encoding`
 
 ### 2.2 Модель
-- [ ] Embedding(V, 32) → Conv1d(kernel 5, 128 фильтров) → ReLU → global max pooling → dropout 0.3 → Linear → 1 логит
-- [ ] Посчитать обучаемые параметры, сверить с ручным расчётом
+- [x] Embedding(V, 32) → Conv1d(kernel 5, 128 фильтров) → ReLU → global max pooling → dropout 0.3 → Linear → 1 логит
+- [x] Посчитать обучаемые параметры, сверить с ручным расчётом
 - [ ] 📸 Скриншот: класс модели и число параметров
 
 **Коммит:** `src/`, ноутбук 02, `README.md`, `PLAN.md` → `A2 Task 2: character-level CNN model`
@@ -380,3 +380,4 @@
 | 25.12 | 1.2 | 165 452 / 35 380 / 34 963 строк, 0 общих доменов. После удаления `www.` совпадают 206 / 207 / 31 доменов: остаточное пересечение, указать в ограничениях | `A2 Task 1: domain-grouped split with zero overlap` |
 | 25.12 | 1.3 | C = 10, validation PR-AUC 0,9992, порог 0,218. Словарь 200 000 n-грамм из 1,73 млн, файл 2,5 МБ | `A2 Task 1: TF-IDF baseline tuned on validation` |
 | 25.12 | 1.4 | После нормализации PR-AUC 0,999 → 0,946, FPR 0,05 % → 4,1 %: большая часть качества — формат записи URL | `A2 Task 1: format check and answers` |
+| 25.12 | 2.1,2.2 | 71 символ в словаре, L = 75 (95-й перцентиль), 23 073 параметра | `A2 Task 2: URL encoding and character-level CNN model` |

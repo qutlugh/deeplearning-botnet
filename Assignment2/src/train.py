@@ -26,11 +26,11 @@ def fit(model, x_train, y_train, x_val, y_val, device,
     pos_weight = torch.tensor((y_train == 0).sum() / (y_train == 1).sum(), dtype=torch.float32)
     loss_fn = nn.BCEWithLogitsLoss(pos_weight=pos_weight.to(device))
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
-    data = TensorDataset(torch.as_tensor(x_train), torch.as_tensor(y_train, dtype=torch.float32))
+    data = TensorDataset(torch.as_tensor(x_train), torch.tensor(y_train, dtype=torch.float32))
     loader = DataLoader(data, batch_size=batch_size, shuffle=True,
                         generator=torch.Generator().manual_seed(seed))
     x_v = torch.as_tensor(x_val)
-    y_v = torch.as_tensor(y_val, dtype=torch.float32)
+    y_v = torch.tensor(y_val, dtype=torch.float32)
 
     history, best_ap, best_state, bad_epochs = [], -1.0, None, 0
     for epoch in range(1, epochs + 1):
