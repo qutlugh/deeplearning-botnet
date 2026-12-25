@@ -151,10 +151,10 @@
 **Коммит:** `src/`, ноутбук 02, `README.md`, `PLAN.md` → `A2 Task 2: character-level CNN model`
 
 ### 2.3 Обучение
-- [ ] `BCEWithLogitsLoss(pos_weight = negatives / positives)` по train
-- [ ] Adam, lr 10⁻³, максимум 10 эпох
-- [ ] Early stopping по validation PR-AUC, patience 2, сохранить лучший чекпойнт
-- [ ] Кривые обучения: loss и validation PR-AUC
+- [x] `BCEWithLogitsLoss(pos_weight = negatives / positives)` по train
+- [x] Adam, lr 10⁻³, максимум 10 эпох
+- [x] Early stopping по validation PR-AUC, patience 2, сохранить лучший чекпойнт
+- [x] Кривые обучения: loss и validation PR-AUC
 - [ ] 📸 Скриншоты: цикл обучения; кривые обучения
 
 **Коммит:** `src/`, ноутбук 02, `results/figures/`, `README.md`, `PLAN.md` → `A2 Task 2: CNN training with early stopping`
@@ -381,3 +381,4 @@
 | 25.12 | 1.3 | C = 10, validation PR-AUC 0,9992, порог 0,218. Словарь 200 000 n-грамм из 1,73 млн, файл 2,5 МБ | `A2 Task 1: TF-IDF baseline tuned on validation` |
 | 25.12 | 1.4 | После нормализации PR-AUC 0,999 → 0,946, FPR 0,05 % → 4,1 %: большая часть качества — формат записи URL | `A2 Task 1: format check and answers` |
 | 25.12 | 2.1,2.2 | 71 символ в словаре, L = 75 (95-й перцентиль), 23 073 параметра | `A2 Task 2: URL encoding and character-level CNN model` |
+| 25.12 | 2.3 | Лучшая эпоха 5, остановка после 7-й; validation PR-AUC 0,9992 | `A2 Task 2: CNN training with early stopping` |
