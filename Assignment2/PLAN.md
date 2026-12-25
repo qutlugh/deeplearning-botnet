@@ -19,8 +19,8 @@
 | 3 | Task 3: red team | 1 | 26 дек | ✅ |
 | 4 | Task 4: LSTM/GRU для логов | 3 | 26–27 дек | ✅ |
 | 5 | Task 5: `predict.py`, прогноз, CISO brief | 1 | 27 дек | ✅ |
-| 6 | Отчёт | — | 27–28 дек | ⬜ |
-| 7 | Сборка архива и сдача | — | 28 дек, до 20:00 | ⬜ |
+| 6 | Отчёт | — | 27–28 дек | 🟡 вписать команду в `report/team.json` |
+| 7 | Сборка архива и сдача | — | 28 дек, до 20:00 | 🟡 архив собран с заглушкой `TeamName`, пересобрать и загрузить |
 | 8 | Подготовка к защите | — | после сдачи | ⬜ |
 
 ---
@@ -338,17 +338,18 @@
 **Коммит:** `README.md`, `../README.md`, `PLAN.md` → `A2: final README and checks`, затем `git push`
 
 ### 7.2 Архив `DLC_A2_<TeamName>.zip`
-- [ ] Отчёт PDF
-- [ ] 5 ноутбуков
-- [ ] `predict.py`, `src/`, `requirements.txt`, `README.md`
-- [ ] `models/`: CNN и RNN (`.pt`), оба baseline, пороги
-- [ ] `redteam_urls.csv` и файл с оценками
-- [ ] **Нет** датасетов и case pack
-- [ ] Распаковать архив в пустую папку и запустить оттуда `predict.py`
+- [x] Отчёт PDF
+- [x] 5 ноутбуков
+- [x] `predict.py`, `src/`, `requirements.txt`, `README.md`
+- [x] `models/`: CNN и RNN (`.pt`), оба baseline, пороги
+- [x] `redteam_urls.csv` и файл с оценками
+- [x] **Нет** датасетов и case pack
+- [x] Распаковать архив в пустую папку и запустить оттуда `predict.py`
 
 **Коммит:** `PLAN.md` (сам архив не коммитится: `*.zip` в `.gitignore`) → `A2: submission archive built and tested`
 
 ### 7.3 Загрузка (делаешь ты)
+- [ ] Вписать название команды, имена и вклад в `report/team.json`, затем выполнить `tools/build_report.py` и `tools/build_zip.py`
 - [ ] Один участник загружает архив в Moodle, цель — 28 декабря до 20:00
 - [ ] Скачать загруженный файл и проверить, что он открывается
 
@@ -397,4 +398,5 @@
 | 25.12 | 6.1 | 18 скриншотов: рендер выполненных ячеек ноутбуков (`tools/make_screenshots.py`) | `A2 report: screenshots for Appendix A` |
 | 25.12 | 6.2 | Основной текст, таблицы берутся из `results/tables`; есть ответы на все вопросы | `A2 report: main text` |
 | 25.12 | 7.1 | README, строка в корневом README; модели 2,7 МБ из 50 | `A2: final README and checks` |
-| 25.12 | 6.3 | PDF собран: основной текст 5 страниц максимум, приложения A и B. Команда пока заглушка | `A2 report: appendices and final PDF` |
+| 25.12 | 6.3 | PDF собран: основной текст 4 страницы, приложения A и B. Команда пока заглушка | `A2 report: appendices and final PDF` |
+| 25.12 | 7.2 | Архив 5,1 МБ, без датасетов; `predict.py` из распакованной папки даёт те же файлы | `A2: submission archive built and tested` |
