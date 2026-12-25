@@ -318,10 +318,10 @@
 **Коммит:** `report/`, `README.md`, `PLAN.md` → `A2 report: main text`
 
 ### 6.3 Приложения и PDF
-- [ ] Appendix A: скриншоты
+- [x] Appendix A: скриншоты
 - [~] Appendix B: хеши коммитов есть; **имена и вклад участников вписать в `report/team.json`**. Хеши: (`git log --oneline -- Assignment2`)
 - [~] Appendix B: раскрытие ИИ написано, **проверяешь ты**
-- [ ] Собрать `DLC_A2_<TeamName>_report.pdf`, проверить объём 3–5 страниц без приложений
+- [x] Собрать `DLC_A2_<TeamName>_report.pdf`, проверить объём 3–5 страниц без приложений
 
 **Коммит:** `report/`, `PLAN.md` → `A2 report: appendices and final PDF`, затем `git push`
 
@@ -397,3 +397,4 @@
 | 25.12 | 6.1 | 18 скриншотов: рендер выполненных ячеек ноутбуков (`tools/make_screenshots.py`) | `A2 report: screenshots for Appendix A` |
 | 25.12 | 6.2 | Основной текст, таблицы берутся из `results/tables`; есть ответы на все вопросы | `A2 report: main text` |
 | 25.12 | 7.1 | README, строка в корневом README; модели 2,7 МБ из 50 | `A2: final README and checks` |
+| 25.12 | 6.3 | PDF собран: основной текст 5 страниц максимум, приложения A и B. Команда пока заглушка | `A2 report: appendices and final PDF` |
