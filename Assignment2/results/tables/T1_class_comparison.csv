@@ -1,0 +1,6 @@
+,legitimate,phishing
+starts with https://,1.0,0.48735449997523406
+contains www.,1.0,0.41454257268809747
+starts with https://www.,1.0,0.024260736044380605
+has a / after the domain,0.0,0.5986230125315766
+median URL length,27.0,34.0
