@@ -60,3 +60,12 @@ Embedding(31, 16) → GRU(64) → Linear. 16,305 parameters, L = 41, best epoch 
 
 **Order test:** shuffling the events inside each test sequence lowers the GRU's PR-AUC from 0.9994 to 0.0625, so the GRU depends on order.
 3 of the 12 missed anomalies are longer than L = 41: the GRU never sees their end.
+
+## Scoring new data
+
+```
+python predict.py input.csv output.csv
+```
+
+The input needs a column `url` or `events` (`E5 E22 E5` or `[E5,E22,E5]`). The output adds `score` (0 to 1) and `alert` (0 or 1). Runs on the CPU.
+On the full test splits it reproduces the notebooks' true and false positives exactly.
