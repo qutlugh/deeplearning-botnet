@@ -45,3 +45,18 @@ Embedding(73, 32) → Conv1d(128 filters, kernel 5) → ReLU → global max pool
 
 All 46 missed phishing URLs have the format `https://www.domain`, the format of the legitimate class. In that format the CNN finds 45 % of phishing (38 of 84);
 in every other format it finds 100 %.
+
+### Task 4 — GRU for HDFS logs (`04_hdfs_rnn`)
+
+150,000 blocks, 2.93 % anomalies, median length 19, 29 event types. Test: 21,642 blocks with a sequence seen in train, 858 unseen.
+Embedding(31, 16) → GRU(64) → Linear. 16,305 parameters, L = 41, best epoch 10 of 10 (validation PR-AUC was still rising).
+
+| Test split (scored once) | Blocks | PR-AUC | F1 | FPR | FP | FN |
+|---|---|---|---|---|---|---|
+| Event counts + LogReg | all | 0.9512 | 0.9791 | 0.12 % | 26 | 2 |
+| GRU | all | 0.9994 | 0.9855 | 0.03 % | 7 | 12 |
+| Event counts + LogReg | unseen | 0.8911 | 0.9402 | 2.75 % | 19 | 2 |
+| GRU | unseen | 0.9959 | 0.9636 | 0.58 % | 4 | 8 |
+
+**Order test:** shuffling the events inside each test sequence lowers the GRU's PR-AUC from 0.9994 to 0.0625, so the GRU depends on order.
+3 of the 12 missed anomalies are longer than L = 41: the GRU never sees their end.
