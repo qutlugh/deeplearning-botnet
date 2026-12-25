@@ -277,9 +277,9 @@
 **Коммит:** `predict.py`, `src/`, `README.md`, `PLAN.md` → `A2 Task 5: predict.py scoring tool`
 
 ### 5.2 Запуск на двух файлах
-- [ ] Запустить на `redteam_urls.csv`
-- [ ] Запустить на 20 случайных блоках из test (seed 42)
-- [ ] Сохранить оба результата в `results/predictions/`
+- [x] Запустить на `redteam_urls.csv`
+- [x] Запустить на 20 случайных блоках из test (seed 42)
+- [x] Сохранить оба результата в `results/predictions/`
 - [ ] 📸 Скриншоты: оба запуска и первые строки результатов
 
 **Коммит:** ноутбук 05, `results/predictions/`, `PLAN.md` → `A2 Task 5: scored red-team and HDFS outputs`
@@ -392,3 +392,4 @@
 | 25.12 | 5.1 | На всём test совпадает с ноутбуками (TP и FP те же); проверены BOM, пустые строки, юникод, неизвестные события | `A2 Task 5: predict.py scoring tool` |
 | 25.12 | 3.1 | 10 URL (5 evasions, 5 false alarms), все 10 обманули CNN. Черновик составил ИИ: отобраны из 18 вариантов по оценкам CNN, 4 из остальных 8 модель не обманули | `A2 Task 3: red-team URL list (AI-assisted)` |
 | 25.12 | 3.2 | Замена только формата при том же домене переворачивает все 10 решений CNN | `A2 Task 3: red-team scoring and weakness analysis` |
+| 25.12 | 5.2 | Red-team: 5 алертов из 10. 20 блоков: 0 аномалий в выборке, 0 алертов | `A2 Task 5: scored red-team and HDFS outputs` |
