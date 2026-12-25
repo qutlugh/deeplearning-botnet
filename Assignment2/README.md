@@ -33,3 +33,15 @@ This rule alone gives F1 = 0.988 with no false alarms.
 |---|---|---|---|---|---|
 | Raw URL | 0.9992 | 0.9971 | 0.9993 | 0.9949 | 0.05 % |
 | Normalised URL (format check) | 0.9457 | 0.8711 | 0.9369 | 0.8140 | 4.08 % |
+
+### Task 2 — character-level CNN (`02_char_cnn`)
+
+Embedding(73, 32) → Conv1d(128 filters, kernel 5) → ReLU → global max pooling → dropout 0.3 → Linear. 23,073 parameters, L = 75, best epoch 5.
+
+| Test split (scored once) | PR-AUC | F1 | Precision | Recall | FPR | FP | FN |
+|---|---|---|---|---|---|---|---|
+| TF-IDF + LogReg | 0.9995 | 0.9978 | 0.9992 | 0.9964 | 0.06 % | 12 | 53 |
+| Char CNN | 0.9993 | 0.9982 | 0.9995 | 0.9969 | 0.03 % | 7 | 46 |
+
+All 46 missed phishing URLs have the format `https://www.domain`, the format of the legitimate class. In that format the CNN finds 45 % of phishing (38 of 84);
+in every other format it finds 100 %.

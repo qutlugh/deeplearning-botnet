@@ -160,11 +160,11 @@
 **Коммит:** `src/`, ноутбук 02, `results/figures/`, `README.md`, `PLAN.md` → `A2 Task 2: CNN training with early stopping`
 
 ### 2.4 Порог, test и ответы
-- [ ] Порог CNN по максимуму F1 на validation, сохранить
-- [ ] **Один раз** оценить на test CNN и baseline: PR-AUC, F1, precision, recall, FPR
-- [ ] Confusion matrix для CNN
-- [ ] Ответ: на что смотрит ядро размера 5 и зачем global max pooling?
-- [ ] Ответ: стоит ли CNN того по сравнению с TF-IDF?
+- [x] Порог CNN по максимуму F1 на validation, сохранить
+- [x] **Один раз** оценить на test CNN и baseline: PR-AUC, F1, precision, recall, FPR
+- [x] Confusion matrix для CNN
+- [x] Ответ: на что смотрит ядро размера 5 и зачем global max pooling?
+- [x] Ответ: стоит ли CNN того по сравнению с TF-IDF?
 - [ ] 📸 Скриншот: таблица на test
 
 **Коммит:** ноутбук 02, `results/`, `README.md`, `PLAN.md` → `A2 Task 2: single test evaluation, CNN vs TF-IDF`, затем `git push`
@@ -382,3 +382,4 @@
 | 25.12 | 1.4 | После нормализации PR-AUC 0,999 → 0,946, FPR 0,05 % → 4,1 %: большая часть качества — формат записи URL | `A2 Task 1: format check and answers` |
 | 25.12 | 2.1,2.2 | 71 символ в словаре, L = 75 (95-й перцентиль), 23 073 параметра | `A2 Task 2: URL encoding and character-level CNN model` |
 | 25.12 | 2.3 | Лучшая эпоха 5, остановка после 7-й; validation PR-AUC 0,9992 | `A2 Task 2: CNN training with early stopping` |
+| 25.12 | 2.4 | Test: CNN F1 0,9982 (7 FP, 46 FN), TF-IDF F1 0,9978 (12 FP, 53 FN). Все 46 пропусков — формат `https://www.домен` | `A2 Task 2: single test evaluation, CNN vs TF-IDF` |
