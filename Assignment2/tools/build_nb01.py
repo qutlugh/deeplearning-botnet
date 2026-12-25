@@ -9,8 +9,9 @@ CELLS = [
 
 Labels: **1 = phishing, 0 = legitimate**. URLs are treated as plain strings and are never opened."""),
 ("code", """
-import sys, time
+import sys, warnings
 sys.path.insert(0, "..")
+warnings.filterwarnings("ignore", message=".*was deprecated in version 1.10")   # scikit-learn renames C to alpha = 1/C
 import joblib, numpy as np, pandas as pd, matplotlib.pyplot as plt
 from joblib import Parallel, delayed
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -49,7 +50,7 @@ comparison.round(4)"""),
 # How good is the shortcut alone? Rule: "phishing if the URL does not start with https://www."
 rule = (~features["starts with https://www."]).astype(int)
 print(pd.crosstab(df.y, rule, rownames=["true"], colnames=["rule says phishing"]))
-print("rule alone:", {k: round(v, 4) for k, v in evaluate(df.y, rule, 0.5).items()})"""),
+print("rule alone:", {k: round(float(v), 4) for k, v in evaluate(df.y, rule, 0.5).items()})"""),
 ("md", "## 1.2 Split by domain (70/15/15)"),
 ("code", """
 df = add_split(df)   # GroupShuffleSplit, groups = Domain, seed 42
@@ -63,6 +64,73 @@ for a, b in [("train", "val"), ("train", "test"), ("val", "test")]:
     assert len(shared) == 0
     print(f"{a:5s} / {b:4s}  shared domains: {len(shared)}   shared after removing www.: {len(canonical[a] & canonical[b])}")
 summary.round(4)"""),
+("md", """
+## 1.3 Baseline: character TF-IDF + logistic regression
+
+The vectoriser is fitted on the training split only. There are 1.7 million different n-grams, so we keep the 200,000 most frequent ones:
+all saved models together must stay under 50 MB."""),
+("code", """
+train, val = df[df.split == "train"], df[df.split == "val"]
+
+def fit_vectorizer(texts):
+    vec = TfidfVectorizer(analyzer="char", ngram_range=(3, 5), lowercase=False, max_features=200_000, dtype=np.float32)
+    return vec, vec.fit_transform(texts)
+
+def fit_logreg(X, y, C):
+    warnings.filterwarnings("ignore", message=".*was deprecated in version 1.10")   # needed again in worker processes
+    return LogisticRegression(C=C, class_weight="balanced", max_iter=1000).fit(X, y)
+
+vec, X_train = fit_vectorizer(train.URL)
+X_val = vec.transform(val.URL)
+
+Cs = [0.1, 1, 10]
+models = Parallel(n_jobs=3)(delayed(fit_logreg)(X_train, train.y, C) for C in Cs)
+scores = {C: m.predict_proba(X_val)[:, 1] for C, m in zip(Cs, models)}
+grid = pd.DataFrame({"C": Cs, "val PR-AUC": [average_precision_score(val.y, scores[C]) for C in Cs]})
+best_C = float(grid.loc[grid["val PR-AUC"].idxmax(), "C"])
+print("chosen C:", best_C)
+grid.round(5)"""),
+("code", """
+logreg = models[Cs.index(best_C)]
+val_score = scores[best_C]
+threshold = best_threshold(val.y, val_score)
+print(f"threshold (maximum F1 on validation): {threshold:.4f}")
+print({k: round(float(v), 4) for k, v in evaluate(val.y, val_score, threshold).items()})
+joblib.dump({"vectorizer": vec, "model": logreg, "threshold": threshold}, MODELS / "url_tfidf.joblib", compress=3)
+print(f"saved: {(MODELS / 'url_tfidf.joblib').stat().st_size / 1e6:.1f} MB")"""),
+("md", "## 1.4 Format check: remove the scheme, `www.` and the trailing slash"),
+("code", """
+train_n, val_n = train.URL.map(normalise), val.URL.map(normalise)
+print("example:", val.URL.iloc[0], "->", val_n.iloc[0])
+vec_n, X_train_n = fit_vectorizer(train_n)
+logreg_n = fit_logreg(X_train_n, train.y, best_C)
+score_n = logreg_n.predict_proba(vec_n.transform(val_n))[:, 1]
+rows = {"raw URL": evaluate(val.y, val_score, threshold),
+        "normalised URL": evaluate(val.y, score_n, best_threshold(val.y, score_n))}
+check = pd.DataFrame(rows).T[["PR-AUC", "F1", "Precision", "Recall", "FPR"]]
+check.to_csv(TABLES / "T1_format_check.csv")
+check.round(4)"""),
+("code", """
+# What is left after normalisation?
+has_path = val_n.str.contains("/", regex=False)
+print("share of normalised validation URLs that still have a path:")
+print(has_path.groupby(val.y).mean().round(4).rename({0: "legitimate", 1: "phishing"}).to_string())
+bare = ~has_path
+print("PR-AUC on bare domains only:", round(average_precision_score(val.y[bare], score_n[bare]), 4),
+      "  phishing share there:", round(val.y[bare].mean(), 4))"""),
+("md", """
+## Answers
+
+**Why do we split by domain and not by URL?** One phishing site often has many URLs: `ipfs.io` alone has 1,197 rows. With a split by URL,
+the same domain would be in train and test, and the model could score well by remembering domain names. New phishing campaigns
+use new domains, so the test must contain only domains the model has never seen. One limit remains: `Domain` treats `www.example.com` and
+`example.com` as different, so about 200 domains per split pair are still shared after removing `www.`.
+
+**Which shortcut did you find, and what does the format check tell you?** Every legitimate URL in this file starts with `https://www.`
+and has nothing after the domain; only 2.4 % of phishing URLs start that way. This one rule, without any training, gives F1 = 0.988 with
+no false alarms. After we remove the scheme, `www.` and the trailing slash, validation PR-AUC falls from 0.999 to 0.946 and the FPR rises from
+0.05 % to 4.1 %. So most of the score comes from how the two classes were collected (legitimate home pages against full phishing links),
+not from signs of phishing. Even the normalised score is optimistic: 28 % of phishing URLs still have a path and no legitimate URL does."""),
 ]
 
 if __name__ == "__main__":

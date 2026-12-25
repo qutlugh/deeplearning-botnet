@@ -110,12 +110,12 @@
 **Коммит:** ноутбук 01, `src/`, `README.md`, `PLAN.md` → `A2 Task 1: domain-grouped split with zero overlap`
 
 ### 1.3 Baseline TF-IDF + логистическая регрессия
-- [ ] Символьные n-граммы 3–5, `fit` только на train
-- [ ] Ограничить размер словаря (`max_features`): все модели вместе должны быть меньше 50 МБ
-- [ ] `class_weight="balanced"`, C из {0.1, 1, 10} по validation PR-AUC
-- [ ] Выбрать порог на validation (максимум F1)
-- [ ] Сохранить модель и порог в `models/`
-- [ ] **Test не трогать**: он оценивается в п. 2.4
+- [x] Символьные n-граммы 3–5, `fit` только на train
+- [x] Ограничить размер словаря (`max_features`): все модели вместе должны быть меньше 50 МБ
+- [x] `class_weight="balanced"`, C из {0.1, 1, 10} по validation PR-AUC
+- [x] Выбрать порог на validation (максимум F1)
+- [x] Сохранить модель и порог в `models/`
+- [x] **Test не трогать**: он оценивается в п. 2.4
 - [ ] 📸 Скриншот: результаты baseline
 
 **Коммит:** ноутбук 01, `results/tables/`, `README.md`, `PLAN.md` → `A2 Task 1: TF-IDF baseline tuned on validation`
@@ -378,3 +378,4 @@
 | 25.12 | 0.3 | Каркас: `config`, `metrics`, `urls`, `models`, `train`; окружение из Assignment1 | `A2: project skeleton, config and metrics` |
 | 25.12 | 1.1 | 235 795 URL, 42,8 % фишинг, 220 086 доменов. Shortcut: 100 % легитимных начинаются с `https://www.` (фишинг — 2,4 %); правило само даёт F1 0,988 | `A2 Task 1: URL data overview and shortcut analysis` |
 | 25.12 | 1.2 | 165 452 / 35 380 / 34 963 строк, 0 общих доменов. После удаления `www.` совпадают 206 / 207 / 31 доменов: остаточное пересечение, указать в ограничениях | `A2 Task 1: domain-grouped split with zero overlap` |
+| 25.12 | 1.3 | C = 10, validation PR-AUC 0,9992, порог 0,218. Словарь 200 000 n-грамм из 1,73 млн, файл 2,5 МБ | `A2 Task 1: TF-IDF baseline tuned on validation` |
