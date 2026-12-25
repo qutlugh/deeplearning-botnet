@@ -236,8 +236,8 @@
 **Коммит:** `src/`, ноутбук 04, `results/figures/`, `README.md`, `PLAN.md` → `A2 Task 4: recurrent model and training`
 
 ### 4.5 Оценка на test
-- [ ] **Один раз** оценить baseline и RNN: PR-AUC, F1, FPR
-- [ ] Отдельно для всех блоков и для unseen
+- [x] **Один раз** оценить baseline и RNN: PR-AUC, F1, FPR
+- [x] Отдельно для всех блоков и для unseen
 - [ ] 📸 Скриншот: таблица на test
 
 **Коммит:** ноутбук 04, `results/tables/`, `README.md`, `PLAN.md` → `A2 Task 4: test results on all and unseen blocks`
@@ -386,3 +386,4 @@
 | 25.12 | 4.1 | 150 000 блоков, 4 392 аномалии (2,93 %), длина: медиана 19, 95 % — 28, максимум 298; 29 событий | `A2 Task 4: HDFS sample and sequence statistics` |
 | 25.12 | 4.2,4.3 | 105 000 / 22 500 / 22 500; test: 21 642 seen, 858 unseen (167 аномалий). Baseline: validation PR-AUC 0,942, порог 0,667 | `A2 Task 4: block split, seen vs unseen sequences, event-count baseline` |
 | 25.12 | 4.4 | GRU, 16 305 параметров, L = 41 (99,9-й перцентиль), лучшая эпоха 10 из 10, validation PR-AUC 0,997, порог 0,993 | `A2 Task 4: recurrent model and training` |
+| 25.12 | 4.5 | GRU: F1 0,986 на всех, 0,964 на unseen. Baseline: 0,979 и 0,940 | `A2 Task 4: test results on all and unseen blocks` |
