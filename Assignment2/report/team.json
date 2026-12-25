@@ -1,0 +1,6 @@
+{
+  "team_name": "TeamName",
+  "members": [
+    {"name": "[full name, student ID]", "tasks": "[tasks done by this member]"}
+  ]
+}

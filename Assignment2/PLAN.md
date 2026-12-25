@@ -304,23 +304,23 @@
 **Коммит:** `report/screenshots/`, `PLAN.md` → `A2 report: screenshots for Appendix A`
 
 ### 6.2 Основной текст
-- [ ] 1. Abstract
-- [ ] 2. Introduction: два кейса и что измеряем
-- [ ] 3. URL detection (Tasks 1–2)
-- [ ] 4. Red team (Task 3)
-- [ ] 5. Log detection (Task 4)
-- [ ] 6. Forecast, case files и CISO brief (Task 5)
-- [ ] 7. Discussion, limitations, conclusion
-- [ ] 8. References: PhiUSIIL, Loghub, использованные библиотеки и статьи
-- [ ] Есть ответы на **все** вопросы заданий и ссылки на скриншоты
-- [ ] Все числа совпадают с выводом ноутбуков
+- [x] 1. Abstract
+- [x] 2. Introduction: два кейса и что измеряем
+- [x] 3. URL detection (Tasks 1–2)
+- [x] 4. Red team (Task 3)
+- [x] 5. Log detection (Task 4)
+- [x] 6. Forecast, case files и CISO brief (Task 5)
+- [x] 7. Discussion, limitations, conclusion
+- [x] 8. References: PhiUSIIL, Loghub, использованные библиотеки и статьи
+- [x] Есть ответы на **все** вопросы заданий и ссылки на скриншоты
+- [x] Все числа совпадают с выводом ноутбуков
 
 **Коммит:** `report/`, `README.md`, `PLAN.md` → `A2 report: main text`
 
 ### 6.3 Приложения и PDF
 - [ ] Appendix A: скриншоты
-- [ ] Appendix B: вклад участников и хеши коммитов (`git log --oneline -- Assignment2`)
-- [ ] Appendix B: честное раскрытие использования ИИ (проверяешь ты)
+- [~] Appendix B: хеши коммитов есть; **имена и вклад участников вписать в `report/team.json`**. Хеши: (`git log --oneline -- Assignment2`)
+- [~] Appendix B: раскрытие ИИ написано, **проверяешь ты**
 - [ ] Собрать `DLC_A2_<TeamName>_report.pdf`, проверить объём 3–5 страниц без приложений
 
 **Коммит:** `report/`, `PLAN.md` → `A2 report: appendices and final PDF`, затем `git push`
@@ -395,3 +395,4 @@
 | 25.12 | 5.2 | Red-team: 5 алертов из 10. 20 блоков: 0 аномалий в выборке, 0 алертов | `A2 Task 5: scored red-team and HDFS outputs` |
 | 25.12 | 5.3 | Прогноз на 10 000: URL — 4 230 алертов (42 % фишинга), логи — 290. CISO brief: 136 слов | `A2 Task 5: forecast and CISO brief` |
 | 25.12 | 6.1 | 18 скриншотов: рендер выполненных ячеек ноутбуков (`tools/make_screenshots.py`) | `A2 report: screenshots for Appendix A` |
+| 25.12 | 6.2 | Основной текст, таблицы берутся из `results/tables`; есть ответы на все вопросы | `A2 report: main text` |
