@@ -243,9 +243,9 @@
 **Коммит:** ноутбук 04, `results/tables/`, `README.md`, `PLAN.md` → `A2 Task 4: test results on all and unseen blocks`
 
 ### 4.6 Order test
-- [ ] Перемешать события внутри каждой test-последовательности (seed 42)
-- [ ] Перемешивать уже обрезанную до L последовательность, иначе изменятся и количества событий
-- [ ] Оценить той же RNN, указать изменение PR-AUC
+- [x] Перемешать события внутри каждой test-последовательности (seed 42)
+- [x] Перемешивать уже обрезанную до L последовательность, иначе изменятся и количества событий
+- [x] Оценить той же RNN, указать изменение PR-AUC
 - [ ] 📸 Скриншот: order test
 
 **Коммит:** ноутбук 04, `results/tables/`, `README.md`, `PLAN.md` → `A2 Task 4: event order test`
@@ -387,3 +387,4 @@
 | 25.12 | 4.2,4.3 | 105 000 / 22 500 / 22 500; test: 21 642 seen, 858 unseen (167 аномалий). Baseline: validation PR-AUC 0,942, порог 0,667 | `A2 Task 4: block split, seen vs unseen sequences, event-count baseline` |
 | 25.12 | 4.4 | GRU, 16 305 параметров, L = 41 (99,9-й перцентиль), лучшая эпоха 10 из 10, validation PR-AUC 0,997, порог 0,993 | `A2 Task 4: recurrent model and training` |
 | 25.12 | 4.5 | GRU: F1 0,986 на всех, 0,964 на unseen. Baseline: 0,979 и 0,940 | `A2 Task 4: test results on all and unseen blocks` |
+| 25.12 | 4.6 | Перемешивание: PR-AUC 0,999 → 0,063, FPR 40 %: GRU зависит от порядка | `A2 Task 4: event order test` |
