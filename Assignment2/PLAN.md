@@ -225,12 +225,12 @@
 **Коммит:** `src/`, ноутбук 04, `README.md`, `PLAN.md` → `A2 Task 4: event-count baseline`
 
 ### 4.4 RNN: модель и обучение
-- [ ] Индексы событий из train: 0 = padding, 1 = unknown; выбрать L по п. 4.1
-- [ ] Выбрать LSTM или GRU и обосновать
-- [ ] Embedding(E, 16) → 1 слой, 64 скрытых → `pack_padded_sequence` → последнее скрытое состояние → Linear → 1 логит
-- [ ] Обучить как в Task 2: `pos_weight`, Adam 10⁻³, batch 256, до 10 эпох, patience 2
-- [ ] Число параметров и кривые обучения
-- [ ] Порог на validation, сохранить чекпойнт
+- [x] Индексы событий из train: 0 = padding, 1 = unknown; выбрать L по п. 4.1
+- [x] Выбрать LSTM или GRU и обосновать
+- [x] Embedding(E, 16) → 1 слой, 64 скрытых → `pack_padded_sequence` → последнее скрытое состояние → Linear → 1 логит
+- [x] Обучить как в Task 2: `pos_weight`, Adam 10⁻³, batch 256, до 10 эпох, patience 2
+- [x] Число параметров и кривые обучения
+- [x] Порог на validation, сохранить чекпойнт
 - [ ] 📸 Скриншоты: класс модели; кривые обучения
 
 **Коммит:** `src/`, ноутбук 04, `results/figures/`, `README.md`, `PLAN.md` → `A2 Task 4: recurrent model and training`
@@ -385,3 +385,4 @@
 | 25.12 | 2.4 | Test: CNN F1 0,9982 (7 FP, 46 FN), TF-IDF F1 0,9978 (12 FP, 53 FN). Все 46 пропусков — формат `https://www.домен` | `A2 Task 2: single test evaluation, CNN vs TF-IDF` |
 | 25.12 | 4.1 | 150 000 блоков, 4 392 аномалии (2,93 %), длина: медиана 19, 95 % — 28, максимум 298; 29 событий | `A2 Task 4: HDFS sample and sequence statistics` |
 | 25.12 | 4.2,4.3 | 105 000 / 22 500 / 22 500; test: 21 642 seen, 858 unseen (167 аномалий). Baseline: validation PR-AUC 0,942, порог 0,667 | `A2 Task 4: block split, seen vs unseen sequences, event-count baseline` |
+| 25.12 | 4.4 | GRU, 16 305 параметров, L = 41 (99,9-й перцентиль), лучшая эпоха 10 из 10, validation PR-AUC 0,997, порог 0,993 | `A2 Task 4: recurrent model and training` |
