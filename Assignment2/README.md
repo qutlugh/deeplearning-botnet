@@ -1,6 +1,6 @@
 # Assignment 2 — Operation Night Shift
 
-Two deep learning detectors for a SOC: a character-level CNN for phishing URLs and an LSTM/GRU for anomalous HDFS log sequences.
+Two deep learning detectors for a SOC: a character-level CNN for phishing URLs and a GRU for anomalous HDFS log sequences.
 The assignment text (`Assignment2_DLC.pdf`) and the work log (`PLAN.md`, in Russian) are in the Git repository.
 
 ## Datasets

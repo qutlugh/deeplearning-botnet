@@ -1,4 +1,6 @@
 """HDFS logs: loading, sampling, split, event encoding."""
+import re
+
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -10,9 +12,9 @@ PAD, UNK = 0, 1
 
 
 def parse_events(text) -> list:
-    """'[E5,E22,E5]' or 'E5 E22 E5' -> ['E5', 'E22', 'E5']."""
-    # remove the brackets, turn commas into spaces and split
-    return str(text).strip().strip("[]").replace(",", " ").split()
+    """'[E5,E22,E5]', "['E5', 'E22', 'E5']" or 'E5 E22 E5' -> ['E5', 'E22', 'E5']."""
+    # replace brackets, quotes and commas with spaces, then split
+    return re.sub(r"[\[\]'\",]", " ", str(text)).split()
 
 
 def load_blocks(n=150_000) -> pd.DataFrame:
