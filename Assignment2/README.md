@@ -31,7 +31,8 @@ Labels everywhere: 1 = phishing / anomaly, 0 = legitimate / normal. Seed: 42.
 | `models/` | CNN and GRU checkpoints (`.pt`, with vocabulary, length and threshold), both baselines (`.joblib`). In the Moodle archive only, not in Git |
 | `results/` | tables, figures, `predict.py` outputs |
 | `redteam_urls.csv` | the red-team URLs |
-| `tools/` | scripts that build the notebooks, screenshots, report and archive. **Rebuilding a notebook overwrites manual edits** |
+| `report/` | the report as `.docx` (editable) and `.pdf`. In the archive, the PDF is at the top level |
+| `tools/` | scripts that build the notebooks, screenshots, report and archive, in Git only. **Rebuilding a notebook or the report overwrites manual edits** |
 
 ## Results
 

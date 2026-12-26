@@ -19,23 +19,28 @@ from src.metrics import best_threshold, evaluate
 from src.models import CharCNN, count_parameters
 from src.train import fit, predict_scores
 from src.urls import add_split, build_vocab, encode_urls, load_urls
+# fix all random generators
 set_seed()
 print("device:", DEVICE)"""),
 ("md", "## 2.1 Vocabulary, maximum length, encoding"),
 ("code", """
+# the same domain split as in notebook 01
 df = add_split(load_urls())
 train, val, test = (df[df.split == s] for s in ["train", "val", "test"])
 vocab = build_vocab(train.URL)                        # 0 = padding, 1 = unknown
+# L comes from the training lengths only
 lengths = train.URL.str.len()
 L = int(np.ceil(lengths.quantile(0.95)))
 print(f"characters in the training vocabulary: {len(vocab)}")
 print(f"L = {L} (95th percentile of training lengths; median {lengths.median():.0f}, maximum {lengths.max()})")
 print("share of URLs cut at L:", (lengths > L).groupby(train.y).mean().round(3).rename({0: "legitimate", 1: "phishing"}).to_dict())
+# turn the URLs into matrices of character indices
 X_train, X_val = encode_urls(train.URL, vocab, L), encode_urls(val.URL, vocab, L)
 y_train, y_val = train.y.to_numpy(), val.y.to_numpy()
 print("training matrix:", X_train.shape)"""),
 ("md", "## 2.2 Model"),
 ("code", """
+# show the model class, create the model and count its weights
 print(inspect.getsource(models.CharCNN))
 set_seed()
 cnn = CharCNN(vocab_size=len(vocab) + 2)
@@ -44,14 +49,17 @@ for name, p in cnn.named_parameters():
 print(f"trainable parameters: {count_parameters(cnn):,}")"""),
 ("md", "## 2.3 Training"),
 ("code", """
+# show the training loop from src/train.py
 print(inspect.getsource(training.fit))"""),
 ("code", """
 print(f"pos_weight = {(y_train == 0).sum() / (y_train == 1).sum():.3f}")
+# train with early stopping; the best epoch is restored
 cnn, history = fit(cnn, X_train, y_train, X_val, y_val, DEVICE, seed=SEED)
 history = pd.DataFrame(history)
 history.to_csv(TABLES / "T2_cnn_history.csv", index=False)"""),
 ("code", """
 best_epoch = int(history.loc[history.val_pr_auc.idxmax(), "epoch"])
+# left: loss, right: validation PR-AUC
 fig, (a, b) = plt.subplots(1, 2, figsize=(9, 3.2))
 a.plot(history.epoch, history.train_loss, marker="o", label="train", color="#2a78d6")
 a.plot(history.epoch, history.val_loss, marker="o", label="validation", color="#e34948")
@@ -62,16 +70,20 @@ b.set(xlabel="epoch", ylabel="validation PR-AUC", title="CNN validation PR-AUC")
 fig.tight_layout(); fig.savefig(FIGURES / "T2_cnn_curves.png", dpi=150); plt.show()"""),
 ("md", "## 2.4 Threshold on validation"),
 ("code", """
+# the threshold is chosen on validation, never on test
 val_score = predict_scores(cnn, X_val)
 threshold = best_threshold(y_val, val_score)
 print(f"threshold (maximum F1 on validation): {threshold:.4f}")
 print({k: round(float(v), 4) for k, v in evaluate(y_val, val_score, threshold).items()})
+# save everything that predict.py needs
 torch.save({"state_dict": {k: v.cpu() for k, v in cnn.state_dict().items()},
             "vocab": vocab, "max_len": L, "threshold": threshold}, MODELS / "url_cnn.pt")"""),
 ("md", "## 2.5 Test split: scored once, after all choices were made"),
 ("code", """
+# the first and only use of the test split
 X_test, y_test = encode_urls(test.URL, vocab, L), test.y.to_numpy()
 baseline = joblib.load(MODELS / "url_tfidf.joblib")
+# both models get the same test URLs and use their own validation thresholds
 test_scores = {"TF-IDF + LogReg": (baseline["model"].predict_proba(baseline["vectorizer"].transform(test.URL))[:, 1], baseline["threshold"]),
                "Char CNN": (predict_scores(cnn, X_test), threshold)}
 result = pd.DataFrame({name: evaluate(y_test, s, t) for name, (s, t) in test_scores.items()}).T
@@ -79,6 +91,7 @@ result.to_csv(TABLES / "T2_test_results.csv")
 result.astype({c: int for c in ["TP", "FP", "FN", "TN"]}).round(4)"""),
 ("code", """
 from sklearn.metrics import ConfusionMatrixDisplay
+# confusion matrix of the CNN
 cnn_alert = (test_scores["Char CNN"][0] >= threshold).astype(int)
 fig, ax = plt.subplots(figsize=(4, 3.4))
 ConfusionMatrixDisplay.from_predictions(y_test, cnn_alert, display_labels=["legitimate", "phishing"], cmap="Blues", values_format=",", ax=ax, colorbar=False)
@@ -86,6 +99,7 @@ ax.set_title("CNN on the test split"); fig.tight_layout(); fig.savefig(FIGURES /
 ("code", """
 # What do the missed phishing URLs look like?
 looks_legit = test.URL.str.match(r"^https://www\\.[^/]+$").to_numpy()      # exactly the format of the legitimate class
+# missed phishing, and phishing written in the legitimate format
 missed = (y_test == 1) & (cnn_alert == 0)
 print(f"missed phishing URLs: {missed.sum()}, of which in the format https://www.domain: {(missed & looks_legit).sum()}")
 same = (y_test == 1) & looks_legit

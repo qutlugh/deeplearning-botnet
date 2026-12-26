@@ -19,8 +19,10 @@ import pandas as pd
 from src.config import ROOT, TABLES
 sys.path.insert(0, str(ROOT))
 from predict import score_urls          # loads models/url_cnn.pt and the validation threshold
+# show long URLs in full
 pd.set_option("display.max_colwidth", 90)
 
+# score the URLs with the CNN and compare each alert with the intent
 def score_table(df):
     score, threshold = score_urls(df.url.tolist())
     out = df.assign(score=score.round(4), alert=(score >= threshold).astype(int))
@@ -28,12 +30,14 @@ def score_table(df):
     return out, threshold"""),
 ("md", "## 3.1 The ten red-team URLs"),
 ("code", """
+# the ten selected URLs at the validation threshold
 redteam, threshold = score_table(pd.read_csv(ROOT / "redteam_urls.csv"))
 redteam.to_csv(TABLES / "T3_redteam_scored.csv", index=False)
 print(f"validation threshold: {threshold:.4f}   fooled: {redteam.fooled.sum()} of {len(redteam)}")
 redteam"""),
 ("md", "## 3.2 The candidates that were not selected"),
 ("code", """
+# the eight candidates that were drafted but not selected
 others = pd.DataFrame([
     ("https://www.kaspi-login-verify.com", "phishing", "shortcut format"),
     ("http://kaspi-login-verify.com/", "phishing", "same domain without the shortcut"),
@@ -52,7 +56,9 @@ others"""),
 
 We keep the host names of the ten URLs and change only the format: evasions become `http://host/`, false alarms become `https://www.host`."""),
 ("code", """
+# take only the host name from each URL
 host = redteam.url.map(lambda u: urlsplit(u).hostname.removeprefix("www."))
+# write the same host in the format of the other class and score again
 flipped = redteam[["url", "intent", "technique"]].copy()
 flipped["url"] = [f"http://{h}/" if i == "phishing" else f"https://www.{h}" for h, i in zip(host, redteam.intent)]
 flipped, _ = score_table(flipped)

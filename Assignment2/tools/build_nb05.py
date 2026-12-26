@@ -17,20 +17,25 @@ sys.path.insert(0, str(ROOT))
 from predict import score_events, score_urls
 set_seed()
 
+# call predict.py as a user would and show what it prints
 def run(*args):
     done = subprocess.run([sys.executable, "predict.py", *map(str, args)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     print("$ python predict.py", *args)
     print(done.stdout or done.stderr)"""),
 ("md", "## 5.1 predict.py on the red-team URLs"),
 ("code", """
+# score the ten red-team URLs
 run("redteam_urls.csv", "results/predictions/redteam_urls_scored.csv")"""),
 ("md", "## 5.2 predict.py on 20 random blocks from the test split"),
 ("code", """
+# the same sample and split as in notebook 04; keep only the test part
 blocks = logs.add_split(logs.load_blocks())
 blocks = blocks[blocks.split == "test"].reset_index(drop=True)
+# 20 random blocks, written without their labels
 sample = blocks.sample(20, random_state=SEED)
 pd.DataFrame({"BlockId": sample.BlockId, "events": sample.events.map(" ".join)}).to_csv(PREDICTIONS / "hdfs_20_blocks.csv", index=False)
 run("results/predictions/hdfs_20_blocks.csv", "results/predictions/hdfs_20_blocks_scored.csv")
+# compare the alerts with the true labels, which predict.py did not see
 scored = pd.read_csv(PREDICTIONS / "hdfs_20_blocks_scored.csv")
 print("true anomalies in the sample:", int(sample.y.sum()), "  alerts:", int(scored.alert.sum()),
       "  alerts equal to the true labels:", int((scored.alert.to_numpy() == sample.y.to_numpy()).sum()), "of 20")"""),
@@ -39,13 +44,16 @@ print("true anomalies in the sample:", int(sample.y.sum()), "  alerts:", int(sco
 
 Expected alerts per 10,000 inputs = 10,000 × (recall × p + FPR × (1 − p)), where p is the share of attacks. The ranges come from 300 bootstrap samples of the test split."""),
 ("code", """
+# test URLs, the same split as in notebooks 01 and 02
 pages = urls.add_split(urls.load_urls())
 pages = pages[pages.split == "test"]
 rng = np.random.default_rng(SEED)
 
+# point estimates from the test split and 95 % ranges from the bootstrap
 def forecast(y, score, threshold):
     alert = score >= threshold
     ap, per_10k = [], []
+    # draw the test rows again with replacement and measure how much the numbers vary
     for _ in range(300):
         i = rng.integers(0, len(y), len(y))
         ap.append(average_precision_score(y[i], score[i]))
@@ -56,6 +64,7 @@ def forecast(y, score, threshold):
             "alerts per 10,000": alert.mean() * 10_000, "low": np.quantile(per_10k, .025), "high": np.quantile(per_10k, .975),
             "false alarms per 10,000 legitimate": fpr * 10_000}
 
+# one column per detector
 result = pd.DataFrame({
     "URLs (CNN)": forecast(pages.y.to_numpy(), *score_urls(pages.URL.tolist())),
     "log blocks (GRU)": forecast(blocks.y.to_numpy(), *score_events(blocks.events.map(" ".join).tolist())),
