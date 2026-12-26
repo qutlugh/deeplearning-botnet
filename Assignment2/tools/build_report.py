@@ -3,7 +3,6 @@
 Needs python-docx, pandas, pywin32 and Microsoft Word. All result tables are read from results/tables.
 Running it again overwrites manual edits in the .docx file.
 """
-import json
 import re
 import subprocess
 from pathlib import Path
@@ -162,7 +161,7 @@ def listing(title, code):
     p = para(title, "Caption")
     p.paragraph_format.keep_with_next, p.paragraph_format.space_before = True, Pt(6)
     p = doc.add_paragraph(style="Code listing")
-    lines = code.rstrip("\n").split("\n")
+    lines = re.sub(r"\n{3,}", "\n\n", code).rstrip("\n").split("\n")  # one empty line instead of two
     for i, line in enumerate(lines):
         run = p.add_run(line)
         if i < len(lines) - 1:
@@ -305,7 +304,7 @@ for i, ref in enumerate(["A. Prasad, S. Chandra. PhiUSIIL: A diverse security pr
 # ---------------------------------------------------------------- appendices
 doc.add_page_break()
 H("Appendix A. Screenshots", 1)
-para("Each figure shows the code cell, its output and its execution counter, with an explanation of the step. The images were rendered from the executed notebooks. The same code is given as text in Appendix C.")
+para("Each figure shows the code cell, its output and its execution counter, with an explanation of the step. The images were rendered from the executed notebooks. The notebooks with the same code as text are attached to the submission; the shared modules are listed in Appendix C.")
 for name, title, explanation in SHOTS:
     p = para(explanation)
     p.paragraph_format.keep_with_next, p.paragraph_format.space_before = True, Pt(8)
@@ -322,15 +321,11 @@ para("**Use of generative AI.** Claude Code (Anthropic) was used to write the co
 
 doc.add_page_break()
 H("Appendix C. Source code", 1)
-para("The complete source code as text. The same files are attached to the submission.")
+para("The shared modules and the scoring tool as text. The five notebooks, with all their code and outputs, are attached to the submission as files.")
 number = 1
 for path, purpose in [("src/config.py", "paths, seed, constants"), ("src/metrics.py", "metrics and threshold selection"), ("src/urls.py", "URL loading, split, normalisation, encoding"),
                       ("src/logs.py", "HDFS loading, sample, split, encoding"), ("src/models.py", "CNN and GRU"), ("src/train.py", "training loop and scoring"), ("predict.py", "scoring tool")]:
     listing(f"Listing C{number}. `{path}`: {purpose}", (ROOT / path).read_text(encoding="utf-8"))
-    number += 1
-for path in sorted((ROOT / "notebooks").glob("*.ipynb")):
-    cells = [c for c in json.loads(path.read_text(encoding="utf-8"))["cells"] if c["cell_type"] == "code"]
-    listing(f"Listing C{number}. `notebooks/{path.name}`: all code cells", "\n\n".join(f"# In [{c['execution_count']}]\n" + "".join(c["source"]) for c in cells))
     number += 1
 
 # ---------------------------------------------------------------- header and footer with page number (not on the title page)
